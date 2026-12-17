@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Meri Duty Ka Hisab - Salary & OT (JobMVN.com)</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --primary: #0f766e;
+    --primary-light: #ccfbf1;
+    --accent: #2563eb;
+    --border: #e2e8f0;
+    --p-col: #16a34a;
+    --a-col: #dc2626;
+    --hd-col: #d97706;
+    --wo-col: #2563eb;
+    --h-col: #7c3aed;
+    --pub-col: #db2777;
+  }
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --card: #1e293b;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --primary: #14b8a6;
+    --primary-light: #134e4a;
+    --border: #334155;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+  body { background: var(--bg); color: var(--text); padding-bottom: 135px; transition: background 0.2s, color 0.2s; }
+
+  header {
+    background: linear-gradient(135deg, #0f766e, #115e59);
+    color: #fff; padding: 12px 16px; position: sticky; top: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .avatar { width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; border: 1.5px solid rgba(255,255,255,0.5); }
+  .brand h1 { font-size: 15.5px; font-weight: 800; line-height: 1.2; }
+  .brand small { font-size: 10.5px; opacity: 0.85; display: block; }
+  .hdr-actions { display: flex; gap: 6px; }
+  .icon-btn { background: rgba(255,255,255,0.18); border: none; color: #fff; padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; }
+
+  .container { max-width: 640px; margin: 0 auto; padding: 12px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
+  .card-title { font-size: 14px; font-weight: 700; color: var(--primary); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+
+  .hero {
+    background: linear-gradient(135deg, #0f172a, #1e293b); color: #fff;
+    border-radius: 16px; padding: 16px; margin-bottom: 12px;
+    box-shadow: 0 4px 12px rgba(15,23,42,0.2);
+  }
+  .hero-amt { font-size: 28px; font-weight: 800; color: #5eead4; margin-top: 2px; }
+  .hero-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.12); text-align: center; }
+  .hero-grid span { font-size: 11px; opacity: 0.75; display: block; }
+  .hero-grid strong { font-size: 14px; display: block; margin-top: 2px; }
+
+  .prog-wrap { background: rgba(255,255,255,0.15); border-radius: 8px; height: 8px; margin-top: 10px; overflow: hidden; }
+  .prog-bar { background: #14b8a6; height: 100%; width: 0%; transition: width 0.3s; }
+
+  .tip-box { background: var(--primary-light); color: var(--primary); border-radius: 10px; padding: 9px 12px; font-size: 12px; font-weight: 600; margin-bottom: 12px; border-left: 4px solid var(--primary); }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .stat { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 9px 4px; text-align: center; }
+  .stat span { font-size: 10.5px; color: var(--muted); display: block; }
+  .stat strong { font-size: 14px; display: block; margin-top: 2px; }
+
+  label { font-size: 12px; color: var(--muted); font-weight: 600; display: block; margin-bottom: 4px; }
+  input, select, textarea { width: 100%; padding: 9px 10px; border: 1px solid var(--border); border-radius: 9px; background: var(--bg); color: var(--text); font-size: 14px; margin-bottom: 10px; outline: none; }
+  textarea { resize: vertical; min-height: 90px; }
+  .btn { width: 100%; padding: 11px; border: none; border-radius: 10px; background: var(--primary); color: #fff; font-weight: 700; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+  .btn-sm { padding: 7px 10px; font-size: 12px; width: auto; }
+  .btn-outline { background: transparent; border: 1.5px solid var(--primary); color: var(--primary); }
+  .btn-danger { background: var(--a-col); }
+
+  .quick-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .q-btn { padding: 10px 4px; border: none; border-radius: 9px; font-weight: 800; font-size: 13px; color: #fff; cursor: pointer; }
+  .q-P { background: var(--p-col); } .q-A { background: var(--a-col); } .q-HD { background: var(--hd-col); } .q-OT { background: var(--accent); }
+
+  .sheet-wrap { overflow-x: auto; max-height: 360px; overflow-y: auto; border: 1px solid var(--border); border-radius: 10px; }
+  table.sheet { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 340px; }
+  table.sheet th { position: sticky; top: 0; background: var(--bg); color: var(--muted); padding: 8px 4px; border-bottom: 1px solid var(--border); text-align: center; z-index: 2; }
+  table.sheet td { padding: 6px 4px; border-bottom: 1px solid var(--border); text-align: center; }
+  .st-sel { padding: 4px; border-radius: 6px; font-weight: 700; font-size: 11px; border: 1px solid var(--border); margin: 0; width: 62px; text-align: center; }
+  .ot-in { width: 52px; padding: 4px; font-size: 12px; text-align: center; margin: 0; }
+
+  .c-P { background: #dcfce7; color: #166534; }
+  .c-A { background: #fee2e2; color: #991b1b; }
+  .c-HD { background: #fef3c7; color: #92400e; }
+  .c-WO { background: #dbeafe; color: #1e40af; }
+  .c-H { background: #ede9fe; color: #5b21b6; }
+  .c-PH { background: #fce7f3; color: #9d174d; }
+
+  .cal-head { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+  .cal-day { aspect-ratio: 1 / 1.05; border-radius: 8px; border: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; cursor: pointer; background: var(--bg); }
+  .cal-day small { font-size: 9px; font-weight: 700; margin-top: 2px; }
+  .cal-today { border: 2px solid var(--primary) !important; background: var(--primary-light) !important; color: var(--primary) !important; }
+  .cal-sun { color: #dc2626; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; font-size: 11px; }
+  .leg-item { display: flex; align-items: center; gap: 4px; }
+  .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+  /* Real Mobile Calculator Styles */
+  .real-calc { background: #0f172a; border-radius: 16px; padding: 14px; max-width: 340px; margin: 0 auto; }
+  .calc-screen { background: #1e293b; color: #f8fafc; border-radius: 12px; padding: 12px 14px; text-align: right; margin-bottom: 12px; min-height: 76px; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; }
+  .calc-hist { font-size: 12px; color: #94a3b8; min-height: 16px; word-break: break-all; }
+  .calc-val { font-size: 30px; font-weight: 700; word-break: break-all; line-height: 1.2; }
+  .calc-keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
+  .ckey { height: 54px; border: none; border-radius: 14px; font-size: 20px; font-weight: 700; cursor: pointer; background: #334155; color: #fff; transition: transform 0.08s; }
+  .ckey:active { transform: scale(0.95); }
+  .ckey.op { background: #0f766e; color: #fff; }
+  .ckey.fn { background: #475569; color: #e2e8f0; font-size: 17px; }
+  .ckey.eq { background: #2563eb; color: #fff; }
+  .ckey.ac { background: #dc2626; color: #fff; }
+
+  .exp-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+  .exp-item:last-child { border-bottom: none; }
+  .tag { font-size: 10px; padding: 2px 6px; border-radius: 4px; background: var(--primary-light); color: var(--primary); font-weight: 700; margin-right: 6px; }
+
+  .sub-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px; }
+  .sub-tab { padding: 7px 12px; border-radius: 20px; border: 1px solid var(--border); background: var(--card); color: var(--muted); font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+  .sub-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  .check-item { display: flex; align-items: center; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+  .check-item input { width: 18px; height: 18px; margin: 0; }
+
+  .bottom-nav {
+    position: fixed; bottom: 52px; left: 0; right: 0; background: var(--card);
+    border-top: 1px solid var(--border); display: flex; z-index: 150;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
+  }
+  .nav-btn {
+    flex: 1; border: none; background: transparent; color: var(--muted);
+    padding: 8px 2px; font-size: 10px; font-weight: 700; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+  }
+  .nav-btn span.ico { font-size: 17px; line-height: 1; }
+  .nav-btn.active { color: var(--primary); }
+
+  .admob-bar {
+    position: fixed; bottom: 0; left: 0; right: 0; height: 52px;
+    background: #e2e8f0; color: #334155; border-top: 1px solid #cbd5e1;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 600; z-index: 160; text-align: center; padding: 0 8px;
+  }
+  [data-theme="dark"] .admob-bar { background: #0f172a; color: #94a3b8; border-top-color: #334155; }
+
+  .overlay { position: fixed; inset: 0; background: rgba(15,23,42,0.78); display: flex; align-items: center; justify-content: center; z-index: 999; padding: 16px; }
+  .modal { background: var(--card); color: var(--text); border-radius: 16px; padding: 18px; width: 100%; max-width: 360px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+  #pinScreen { background: linear-gradient(160deg, #0f766e, #0f172a); color: #fff; flex-direction: column; text-align: center; }
+  #pinInput { max-width: 190px; text-align: center; font-size: 24px; letter-spacing: 10px; background: #fff; color: #000; margin: 14px auto; }
+  .hidden { display: none !important; }
+  .month-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .month-bar input[type="month"] { margin: 0; font-weight: 700; }
+  .slip-box { border: 1.5px solid var(--text); border-radius: 10px; padding: 12px; font-size: 12.5px; line-height: 1.7; background: var(--card); }
+</style>
+</head>
+<body>
+
+<!-- 4-Digit App PIN Lock -->
+<div id="pinScreen" class="overlay hidden">
+  <div>
+    <div style="font-size:36px; margin-bottom:6px;">🔐</div>
+    <h2 style="font-size:20px;">Meri Duty Ka Hisab</h2>
+    <p style="font-size:12px; opacity:0.85; margin-top:4px;">अपना 4-अंकों का ऐप PIN डालें</p>
+    <input type="password" id="pinInput" maxlength="4" placeholder="••••" inputmode="numeric">
+    <button class="btn" style="max-width:190px; background:#14b8a6;" onclick="unlockApp()">अनलॉक करें</button>
+  </div>
+</div>
+
+<!-- 5-Second Smart Ad Preview Modal -->
+<div id="adModal" class="overlay hidden">
+  <div class="modal" style="text-align:center;">
+    <span class="tag">Google AdMob Interstitial Preview</span>
+    <div style="background:var(--bg); border:1px dashed var(--muted); border-radius:12px; padding:24px 12px; margin:12px 0;">
+      <div style="font-size:28px;">📢</div>
+      <p style="font-size:13px; font-weight:700; margin-top:6px;">विज्ञापन प्रीव्यू</p>
+      <p id="adTimerTxt" style="font-size:12px; color:var(--primary); font-weight:700; margin-top:6px;">कृपया 5 सेकंड रुकें...</p>
+    </div>
+    <button class="btn" id="adCloseBtn" disabled onclick="finishAdRedirect()">रुकें...</button>
+  </div>
+</div>
+
+<!-- Day Edit Modal -->
+<div id="dayModal" class="overlay hidden">
+  <div class="modal">
+    <h3 id="dmTitle" style="font-size:15px; margin-bottom:10px; color:var(--primary);">तारीख एडिट करें</h3>
+    <label>स्टेटस चुनें</label>
+    <select id="dmStatus">
+      <option value="P">P - प्रेजेंट (Present)</option>
+      <option value="A">A - एब्सेंट (Absent)</option>
+      <option value="HD">HD - हाफ डे (Half Day)</option>
+      <option value="WO">WO - कंपनी वीक ऑफ (Week Off)</option>
+      <option value="H">H - कंपनी छुट्टी (Company Holiday)</option>
+      <option value="PH">PH - पब्लिक हॉलिडे (Public Holiday)</option>
+    </select>
+    <label>ओवरटाइम (OT घंटे)</label>
+    <input type="number" id="dmOT" step="0.5" min="0" value="0">
+    <div class="grid-2">
+      <button class="btn" onclick="saveDayModal()">सेव करें</button>
+      <button class="btn btn-outline" onclick="document.getElementById('dayModal').classList.add('hidden')">रद्द करें</button>
+    </div>
+  </div>
+</div>
+
+<!-- Header -->
+<header>
+  <div class="brand">
+    <div class="avatar" id="hdrAvatar">M</div>
+    <div>
+      <h1 id="hdrTitle">Meri Duty Ka Hisab</h1>
+      <small>Salary & OT • 100% Offline</small>
+    </div>
+  </div>
+  <div class="hdr-actions">
+    <button class="icon-btn" onclick="toggleLang()" id="langBtn">EN</button>
+    <button class="icon-btn" onclick="toggleTheme()" id="themeBtn">🌙</button>
+  </div>
+</header>
+
+<div class="container">
+
+  <div class="month-bar">
+    <input type="month" id="activeMonth" onchange="renderAll()">
+    <button class="btn btn-sm btn-outline" onclick="exportCSV()">📥 Excel</button>
+  </div>
+
+  <!-- TAB 1: HOME & PAYROLL SHEET -->
+  <div id="tab-home">
+    <div class="tip-box" id="dailyTip">💡 आज का टिप: रोज़ के ₹30 फालतू खर्च बचाएँ, तो साल के ₹10,950 जमा होते हैं!</div>
+
+    <div class="hero">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+        <div>
+          <div style="font-size:12px; opacity:0.8;">अनुमानित नेट बचत (सैलरी - खर्च - एडवांस)</div>
+          <div class="hero-amt" id="heroNet">₹0</div>
+        </div>
+        <span style="font-size:11px; background:rgba(255,255,255,0.15); padding:3px 8px; border-radius:12px;" id="targetPct">0%</span>
+      </div>
+      <div class="prog-wrap"><div class="prog-bar" id="progBar"></div></div>
+      <div style="font-size:10.5px; opacity:0.8; margin-top:4px;" id="targetTxt">मासिक लक्ष्य: ₹15,000</div>
+      <div class="hero-grid">
+        <div><span>ड्यूटी सैलरी</span><strong id="heroWork">₹0</strong></div>
+        <div><span>OT + अवार्ड</span><strong id="heroOtAw">₹0</strong></div>
+        <div><span>खर्च + एडवांस</span><strong id="heroExp" style="color:#fca5a5;">₹0</strong></div>
+      </div>
+    </div>
+
+    <!-- Fast Daily Check-in -->
+    <div class="card">
+      <div class="card-title">
+        <span>⚡ आज की हाज़िरी (1-टैप)</span>
+        <small id="todayDateLbl" style="color:var(--muted);"></small>
+      </div>
+      <div class="quick-row">
+        <button class="q-btn q-P" onclick="quickMark('P', 0)">P (आया)</button>
+        <button class="q-btn q-A" onclick="quickMark('A', 0)">A (नहीं)</button>
+        <button class="q-btn q-HD" onclick="quickMark('HD', 0)">HD (आधा)</button>
+        <button class="q-btn q-OT" onclick="quickMark('P', 2)">+2h OT</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="grid-4">
+        <div class="stat"><span>P (प्रेजेंट)</span><strong id="cntP" style="color:var(--p-col);">0</strong></div>
+        <div class="stat"><span>A (एब्सेंट)</span><strong id="cntA" style="color:var(--a-col);">0</strong></div>
+        <div class="stat"><span>बची छुट्टियाँ</span><strong id="cntLeave" style="color:var(--h-col);">0</strong></div>
+        <div class="stat"><span>कुल OT</span><strong id="cntOT" style="color:var(--accent);">0h</strong></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>एक्सेल-स्टाइल पेरोल शीट</span>
+        <small style="color:var(--muted); font-weight:500;">सीधे बदलें, तुरंत सेव</small>
+      </div>
+      <div class="sheet-wrap">
+        <table class="sheet">
+          <thead><tr><th>तारीख</th><th>वार</th><th>स्टेटस</th><th>OT (घं.)</th><th>कमाई</th></tr></thead>
+          <tbody id="sheetBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: SMART DUTY CALENDAR -->
+  <div id="tab-cal" class="hidden">
+    <div class="card">
+      <div class="card-title">
+        <span>स्मार्ट ड्यूटी कैलेंडर (टैप करके बदलें)</span>
+        <span id="calMonthLbl" style="font-size:12px; color:var(--muted);"></span>
+      </div>
+      <div class="cal-head"><div>रवि</div><div>सोम</div><div>मंगल</div><div>बुध</div><div>गुरु</div><div>शुक्र</div><div>शनि</div></div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="legend">
+        <div class="leg-item"><span class="dot c-P"></span> P (प्रेजेंट)</div>
+        <div class="leg-item"><span class="dot c-A"></span> A (एब्सेंट)</div>
+        <div class="leg-item"><span class="dot c-HD"></span> HD (हाफ डे)</div>
+        <div class="leg-item"><span class="dot c-WO"></span> WO (वीक ऑफ)</div>
+        <div class="leg-item"><span class="dot c-H"></span> H (छुट्टी)</div>
+        <div class="leg-item"><span class="dot c-PH"></span> PH (सरकारी छुट्टी)</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🎉 प्रमुख सरकारी छुट्टियाँ (लिस्ट)</div>
+      <div id="holidayList" style="font-size:12.5px; line-height:1.8;"></div>
+    </div>
+  </div>
+
+  <!-- TAB 3: EXPENSE, KHATA & ROOM SPLIT -->
+  <div id="tab-exp" class="hidden">
+    <div class="card">
+      <div class="card-title">💸 खर्च / रूम / ट्रिप / एडवांस जोड़ें</div>
+      <div class="grid-2">
+        <div>
+          <label>श्रेणी</label>
+          <select id="expCat">
+            <option value="रूम किराया">रूम किराया</option>
+            <option value="राशन / खाना">राशन / खाना</option>
+            <option value="ट्रिप / यात्रा">ट्रिप / यात्रा</option>
+            <option value="एडवांस लिया">एडवांस (Advance)</option>
+            <option value="अन्य खर्च">अन्य खर्च</option>
+          </select>
+        </div>
+        <div><label>रकम (₹)</label><input type="number" id="expAmt" placeholder="उदा. 500"></div>
+      </div>
+      <label>विवरण / नोट</label>
+      <input type="text" id="expNote" placeholder="उदा. सब्ज़ी / बिजली बिल / ऑटो">
+      <button class="btn" onclick="addExpense()">+ एंट्री सेव करें</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>कुल खर्च व एडवांस</span><strong style="color:var(--a-col);" id="expTotalLbl">₹0</strong></div>
+      <div id="expList"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📒 उधार / लेन-देन डायरी (Mini Khata)</div>
+      <div class="grid-3">
+        <input type="text" id="khName" placeholder="नाम" style="margin:0;">
+        <input type="number" id="khAmt" placeholder="₹" style="margin:0;">
+        <select id="khType" style="margin:0;"><option value="दिए">दिए</option><option value="लिए">लिए</option></select>
+      </div>
+      <button class="btn btn-outline" style="margin-top:8px;" onclick="addKhata()">डायरी में लिखें</button>
+      <div id="khList" style="margin-top:10px;"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🧮 रूम बिल स्प्लिट (मेस डिवाइडर)</div>
+      <div class="grid-2">
+        <div><label>कुल बिल (₹)</label><input type="number" id="spBill" value="3000"></div>
+        <div><label>कितने लोग</label><input type="number" id="spPeople" value="3" min="1"></div>
+      </div>
+      <button class="btn btn-outline" onclick="calcSplit()">प्रति व्यक्ति हिस्सा देखें</button>
+      <div id="spRes" style="margin-top:8px; font-size:13px; font-weight:700; color:var(--primary); text-align:center;"></div>
+    </div>
+  </div>
+
+  <!-- TAB 4: ALL-IN-ONE MOBILE TOOLS & TRAVEL HUB -->
+  <div id="tab-tools" class="hidden">
+    <div class="sub-tabs">
+      <button class="sub-tab active" onclick="showSub('mobcalc', this)">🧮 कैलकुलेटर</button>
+      <button class="sub-tab" onclick="showSub('mobcal', this)">📆 कैलेंडर</button>
+      <button class="sub-tab" onclick="showSub('travel', this)">🚆 ट्रेन/बस</button>
+      <button class="sub-tab" onclick="showSub('letter', this)">📝 एप्लीकेशन</button>
+      <button class="sub-tab" onclick="showSub('salcalc', this)">💰 सैलरी/PF</button>
+      <button class="sub-tab" onclick="showSub('slip', this)">📄 स्लिप</button>
+      <button class="sub-tab" onclick="showSub('more', this)">📍 लोकेशन/गाइड</button>
+    </div>
+
+    <!-- Real Mobile Keypad Calculator -->
+    <div id="sub-mobcalc" class="card">
+      <div class="card-title">🧮 रियल मोबाइल कैलकुलेटर</div>
+      <div class="real-calc">
+        <div class="calc-screen">
+          <div class="calc-hist" id="cHist"></div>
+          <div class="calc-val" id="cDisp">0</div>
+        </div>
+        <div class="calc-keys">
+          <button class="ckey ac" onclick="cClear()">AC</button>
+          <button class="ckey fn" onclick="cBack()">⌫</button>
+          <button class="ckey fn" onclick="cKey('%')">%</button>
+          <button class="ckey op" onclick="cKey('/')">÷</button>
+
+          <button class="ckey" onclick="cKey('7')">7</button>
+          <button class="ckey" onclick="cKey('8')">8</button>
+          <button class="ckey" onclick="cKey('9')">9</button>
+          <button class="ckey op" onclick="cKey('*')">×</button>
+
+          <button class="ckey" onclick="cKey('4')">4</button>
+          <button class="ckey" onclick="cKey('5')">5</button>
+          <button class="ckey" onclick="cKey('6')">6</button>
+          <button class="ckey op" onclick="cKey('-')">−</button>
+
+          <button class="ckey" onclick="cKey('1')">1</button>
+          <button class="ckey" onclick="cKey('2')">2</button>
+          <button class="ckey" onclick="cKey('3')">3</button>
+          <button class="ckey op" onclick="cKey('+')">+</button>
+
+          <button class="ckey" onclick="cKey('00')">00</button>
+          <button class="ckey" onclick="cKey('0')">0</button>
+          <button class="ckey" onclick="cKey('.')">.</button>
+          <button class="ckey eq" onclick="cEval()">=</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Real Standalone Mobile Calendar -->
+    <div id="sub-mobcal" class="card hidden">
+      <div class="card-title">
+        <button class="btn btn-sm btn-outline" onclick="shiftMobCal(-1)">◀</button>
+        <span id="mobCalTitle">दिसंबर 2026</span>
+        <button class="btn btn-sm btn-outline" onclick="shiftMobCal(1)">▶</button>
+      </div>
+      <div class="cal-head">
+        <div class="cal-sun">रवि</div><div>सोम</div><div>मंगल</div><div>बुध</div><div>गुरु</div><div>शुक्र</div><div>शनि</div>
+      </div>
+      <div class="cal-grid" id="mobCalGrid"></div>
+      <div style="margin-top:10px; text-align:center;">
+        <button class="btn btn-sm btn-outline" onclick="resetMobCal()">आज की तारीख पर जाएँ</button>
+      </div>
+    </div>
+
+    <!-- Travel Hub -->
+    <div id="sub-travel" class="card hidden">
+      <div class="card-title">🚆 घर जाएँ — ट्रेन और बस (Direct Web)</div>
+      <p style="font-size:11.5px; color:var(--muted); margin-bottom:10px;">सीधे ब्राउज़र में खुलने वाले लिंक (कोई ऐप डाउनलोड नहीं मांगता)।</p>
+      <div class="grid-2">
+        <button class="btn" onclick="openWithAd('https://enquiry.indianrail.gov.in/')">🚆 लाइव ट्रेन स्टेटस</button>
+        <button class="btn btn-outline" onclick="openWithAd('https://www.confirmtkt.com/pnr-status')">🎫 PNR चेक करें</button>
+        <button class="btn btn-outline" onclick="openWithAd('https://www.irctc.co.in/nget/train-search')">🎟️ IRCTC टिकट</button>
+        <button class="btn" style="background:#dc2626;" onclick="openWithAd('https://www.redbus.in/')">🚌 RedBus टिकट</button>
+      </div>
+    </div>
+
+    <!-- Application Maker -->
+    <div id="sub-letter" class="card hidden">
+      <div class="card-title">📝 1-मिनट हिंदी एप्लीकेशन मेकर</div>
+      <label>एप्लीकेशन का प्रकार</label>
+      <select id="appType" onchange="genLetter()">
+        <option value="leave">छुट्टी के लिए (Leave)</option>
+        <option value="sick">बीमारी की अर्ज़ी (Sick Leave)</option>
+        <option value="adv">एडवांस पैसे के लिए (Advance)</option>
+        <option value="resign">नौकरी छोड़ने की अर्ज़ी (Resign)</option>
+      </select>
+      <div class="grid-2">
+        <div><label>आपका नाम</label><input type="text" id="appName" placeholder="आपका नाम" oninput="genLetter()"></div>
+        <div><label>कंपनी का नाम</label><input type="text" id="appComp" placeholder="कंपनी नाम" oninput="genLetter()"></div>
+      </div>
+      <label>तारीख / कितने दिन</label>
+      <input type="text" id="appDate" placeholder="उदा. 20 से 22 तारीख तक" oninput="genLetter()">
+      <textarea id="appOut" readonly></textarea>
+      <button class="btn" onclick="copyLetter()">📋 कॉपी करें (WhatsApp के लिए)</button>
+    </div>
+
+    <!-- Salary/PF/Age Calculators -->
+    <div id="sub-salcalc" class="card hidden">
+      <div class="card-title">💰 सैलरी व PF/ESIC कैलकुलेटर</div>
+      <div class="grid-2">
+        <div><label>मासिक सैलरी (₹)</label><input type="number" id="cSal" value="15000"></div>
+        <div><label>OT घंटे</label><input type="number" id="cOtHrs" value="10"></div>
+      </div>
+      <button class="btn" onclick="runSalCalc()">अनुमानित इन-हैंड निकालें</button>
+      <div id="cSalRes" style="margin-top:8px; font-size:12.5px; font-weight:700; color:var(--primary); text-align:center;"></div>
+      <hr style="border:none; border-top:1px solid var(--border); margin:12px 0;">
+      <div class="card-title">🎂 उम्र (Age) कैलकुलेटर</div>
+      <label>जन्मतिथि चुनें</label>
+      <input type="date" id="dobIn">
+      <button class="btn btn-outline" onclick="calcAge()">उम्र देखें</button>
+      <div id="ageRes" style="margin-top:8px; font-size:13px; font-weight:700; color:var(--primary); text-align:center;"></div>
+    </div>
+
+    <!-- Salary Slip -->
+    <div id="sub-slip" class="card hidden">
+      <div class="card-title">📄 डिजिटल सैलरी स्लिप (मंथली रिपोर्ट)</div>
+      <div class="slip-box" id="slipBox"></div>
+      <button class="btn" style="margin-top:10px;" onclick="copySlip()">📋 रिपोर्ट कॉपी करें</button>
+    </div>
+
+    <!-- Location Pin, Checklist & Guide -->
+    <div id="sub-more" class="card hidden">
+      <div class="card-title">📍 रूम / कंपनी लोकेशन पिन (Lightweight)</div>
+      <div class="grid-2">
+        <button class="btn btn-outline" onclick="saveGeoLoc()">📌 मेरी लोकेशन सेव</button>
+        <button class="btn" onclick="openGeoLoc()">🗺️ मैप पर देखें</button>
+      </div>
+      <p id="locStatus" style="font-size:11.5px; color:var(--muted); margin-top:6px;"></p>
+      <hr style="border:none; border-top:1px solid var(--border); margin:12px 0;">
+      <div class="card-title">🎒 जॉइनिंग / इंटरव्यू चेकलिस्ट</div>
+      <div id="checkListBox"></div>
+      <hr style="border:none; border-top:1px solid var(--border); margin:12px 0;">
+      <div class="card-title">ℹ️ PF / ESIC छोटी हेल्प गाइड</div>
+      <ul style="font-size:12px; line-height:1.7; padding-left:16px; color:var(--muted);">
+        <li><b>PF बैलेंस मिस कॉल:</b> 9966044425 (रजिस्टर्ड नंबर से)</li>
+        <li><b>PF बैलेंस SMS:</b> EPFOHO UAN HIN लिखकर 7738299899 पर भेजें</li>
+        <li><b>OT नियम:</b> फैक्ट्री एक्ट के तहत सामान्यतः 8 घंटे के बाद ओवरटाइम गिना जाता है।</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- TAB 5: SETTINGS & SECRET VAULT -->
+  <div id="tab-set" class="hidden">
+    <!-- Secret Vault -->
+    <div class="card" style="border:1.5px solid var(--primary);">
+      <div class="card-title">
+        <span>🔒 सीक्रेट वॉल्ट (ID / बैंक लॉकर)</span>
+        <button class="btn btn-sm btn-outline" onclick="toggleVaultUI()" id="vaultLockBtn">खोलें / देखें</button>
+      </div>
+      <p style="font-size:11.5px; color:var(--muted); margin-bottom:8px;">आपके UAN, बैंक अकाउंट, IFSC व अन्य नंबर पासवर्ड से लॉक रहते हैं।</p>
+
+      <div id="vaultSetup" class="hidden">
+        <label>नया वॉल्ट पासवर्ड सेट करें (4-6 अंक)</label>
+        <input type="password" id="vNewPass" maxlength="6" placeholder="••••">
+        <label>सिक्योरिटी सवाल (पासवर्ड भूलने पर काम आएगा)</label>
+        <select id="vSecQ">
+          <option value="आपके गाँव/शहर का नाम?">आपके गाँव/शहर का नाम?</option>
+          <option value="आपके बचपन के दोस्त का नाम?">आपके बचपन के दोस्त का नाम?</option>
+          <option value="आपका पसंदीदा रंग?">आपका पसंदीदा रंग?</option>
+        </select>
+        <label>सिक्योरिटी सवाल का जवाब</label>
+        <input type="text" id="vSecA" placeholder="जवाब लिखें">
+        <button class="btn" onclick="setupVault()">वॉल्ट लॉक सेट करें</button>
+      </div>
+
+      <div id="vaultUnlock" class="hidden">
+        <label>वॉल्ट पासवर्ड डालें</label>
+        <input type="password" id="vTryPass" maxlength="6" placeholder="••••">
+        <button class="btn" onclick="unlockVault()">अनलॉक करें</button>
+        <div style="display:flex; justify-content:space-between; margin-top:8px;">
+          <button onclick="forgotVault()" style="background:none;border:none;color:var(--accent);font-size:12px;cursor:pointer;">पासवर्ड भूल गए?</button>
+          <button onclick="resetVault()" style="background:none;border:none;color:var(--a-col);font-size:12px;cursor:pointer;">वॉल्ट रीसेट करें</button>
+        </div>
+      </div>
+
+      <div id="vaultContent" class="hidden">
+        <label>UAN नंबर</label><input type="text" id="vUAN" placeholder="UAN नंबर">
+        <label>बैंक अकाउंट नंबर</label><input type="text" id="vBank" placeholder="अकाउंट नंबर">
+        <label>IFSC कोड</label><input type="text" id="vIFSC" placeholder="IFSC कोड">
+        <label>अन्य ज़रूरी नोट / ID</label><input type="text" id="vOther" placeholder="उदा. ESIC / पॉलिसी नंबर">
+        <button class="btn" onclick="saveVaultData()">वॉल्ट में सुरक्षित सेव करें</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">👤 प्रोफ़ाइल व सैलरी सेटअप</div>
+      <div class="grid-2">
+        <div><label>आपका नाम</label><input type="text" id="sName" placeholder="आपका नाम"></div>
+        <div><label>4-अंकों का ऐप PIN</label><input type="password" id="sPin" maxlength="4" placeholder="खाली = बंद"></div>
+        <div><label>महीने की बेसिक सैलरी (₹)</label><input type="number" id="sBase" value="15000"></div>
+        <div><label>अटेंडेंस अवार्ड (₹)</label><input type="number" id="sAward" value="1000"></div>
+        <div>
+          <label>OT गणना का तरीका</label>
+          <select id="sOtMode">
+            <option value="manual">मैन्युअल (फिक्स्ड ₹/घंटा)</option>
+            <option value="single">सैलरी के हिसाब से (1x)</option>
+            <option value="double">सैलरी के हिसाब से (2x)</option>
+          </select>
+        </div>
+        <div><label>मैन्युअल OT रेट (₹/घंटा)</label><input type="number" id="sOtRate" value="80"></div>
+        <div><label>साल की कुल छुट्टियाँ (CL/SL)</label><input type="number" id="sLeaveMax" value="12"></div>
+        <div><label>PF / ESI / अन्य कटौती (₹)</label><input type="number" id="sDed" value="0"></div>
+      </div>
+      <label>बचत का लक्ष्य / सेविंग गोल (₹)</label>
+      <input type="number" id="sGoal" value="5000">
+      <button class="btn" onclick="saveSettings()">सभी सेटिंग्स सेव करें</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title">💾 डेटा बैकअप और सुरक्षा</div>
+      <div class="grid-2">
+        <button class="btn btn-outline" onclick="exportJSON()">बैकअप डाउनलोड</button>
+        <label class="btn btn-outline" style="margin:0; cursor:pointer;">बैकअप अपलोड<input type="file" accept=".json" style="display:none;" onchange="importJSON(event)"></label>
+      </div>
+      <button class="btn btn-danger" style="margin-top:10px;" onclick="resetAll()">सारा ऐप डेटा मिटाएं</button>
+      <p style="font-size:11px; color:var(--muted); text-align:center; margin-top:8px;">© 2026 Meri Duty Ka Hisab • Powered by JobMVN.com</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav">
+  <button class="nav-btn active" onclick="goTab('home', this)"><span class="ico">📊</span><span id="nHome">शीट</span></button>
+  <button class="nav-btn" onclick="goTab('cal', this)"><span class="ico">📅</span><span id="nCal">कैलेंडर</span></button>
+  <button class="nav-btn" onclick="goTab('exp', this)"><span class="ico">💸</span><span id="nExp">खर्च</span></button>
+  <button class="nav-btn" onclick="goTab('tools', this)"><span class="ico">🧰</span><span id="nTools">टूल्स</span></button>
+  <button class="nav-btn" onclick="goTab('set', this)"><span class="ico">⚙️</span><span id="nSet">सेटिंग्स</span></button>
+</nav>
+
+<!-- AdMob Banner Space -->
+<div class="admob-bar">
+  <span>[ Google AdMob Banner Ad • ca-app-pub-XXXXXX/YYYYYY ]</span>
+</div>
+
+<script>
+  const KEY = 'meri_duty_ka_hisab_v1';
+  const DAYS_HI = ['रवि','सोम','मंगल','बुध','गुरु','शुक्र','शनि'];
+  const DAYS_EN = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const MONTHS_HI = ['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर'];
+  const TIPS = [
+    '💡 आज का टिप: रोज़ के ₹30 फालतू खर्च बचाएँ, तो साल के ₹10,950 जमा होते हैं!',
+    '💡 PF का पैसा तब तक न निकालें जब तक बहुत ज़रूरी न हो, उस पर ब्याज मिलता है।',
+    '💡 हर महीने सैलरी मिलते ही पहले कम से कम 10% पैसे बचत में अलग रख दें।',
+    '💡 अपनी कंपनी की सैलरी स्लिप और हाज़िरी का रिकॉर्ड हमेशा फोन में रखें।'
+  ];
+  const HOLIDAYS = [
+    { d: '26 जनवरी', n: 'गणतंत्र दिवस (Republic Day)' },
+    { d: 'मार्च', n: 'होली (Holi)' },
+    { d: '15 अगस्त', n: 'स्वतंत्रता दिवस (Independence Day)' },
+    { d: '2 अक्टूबर', n: 'गांधी जयंती (Gandhi Jayanti)' },
+    { d: 'अक्टूबर/नवंबर', n: 'दीपावली (Diwali)' },
+    { d: 'नवंबर', n: 'छठ पूजा (Chhath Puja)' }
+  ];
+  const CHECKLIST_ITEMS = ['10वीं / 12वीं मार्कशीट', 'पासपोर्ट साइज़ फोटो (4)', 'बैंक पासबुक की कॉपी', 'रिज्यूमे (Resume) की कॉपी', 'पेन व फोन चार्जर'];
+
+  let db = JSON.parse(localStorage.getItem(KEY)) || {
+    records: {}, expenses: [], khata: [], checklist: {}, loc: null,
+    vault: { pass: '', q: '', a: '', uan: '', bank: '', ifsc: '', other: '' },
+    settings: {
+      name: 'User', pin: '', base: 15000, award: 1000, otMode: 'manual',
+      otRate: 80, ded: 0, leaveMax: 12, goal: 5000, theme: 'light', lang: 'hi'
+    }
+  };
+  let editDateKey = '';
+  let pendingUrl = '';
+  let vaultOpen = false;
+
+  const now = new Date();
+  const curMonth = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
+  const todayKey = `${curMonth}-${String(now.getDate()).padStart(2,'0')}`;
+  let mobCalY = now.getFullYear();
+  let mobCalM = now.getMonth();
+
+  document.getElementById('activeMonth').value = curMonth;
+  document.getElementById('todayDateLbl').innerText = todayKey;
+  document.getElementById('dailyTip').innerText = TIPS[now.getDate() % TIPS.length];
+
+  function saveDB() { localStorage.setItem(KEY, JSON.stringify(db)); renderAll(); }
+  function getMonthDays(ym) { const [y, m] = ym.split('-').map(Number); return { year: y, month: m, days: new Date(y, m, 0).getDate() }; }
+  function calcHourlyOtRate() {
+    const s = db.settings;
+    if (s.otMode === 'manual') return Number(s.otRate) || 0;
+    const perHr = (Number(s.base) || 0) / (30 * 8);
+    return s.otMode === 'double' ? perHr * 2 : perHr;
+  }
+
+  /* Real Mobile Calculator Logic */
+  let calcStr = '';
+  function cKey(k) {
+    if (calcStr === 'Error') calcStr = '';
+    calcStr += k;
+    document.getElementById('cDisp').innerText = calcStr || '0';
+  }
+  function cClear() {
+    calcStr = '';
+    document.getElementById('cDisp').innerText = '0';
+    document.getElementById('cHist').innerText = '';
+  }
+  function cBack() {
+    calcStr = calcStr.slice(0, -1);
+    document.getElementById('cDisp').innerText = calcStr || '0';
+  }
+  function cEval() {
+    try {
+      const expr = calcStr.replace(/%/g, '/100').replace(/[^0-9+\-*/.()]/g, '');
+      if (!expr) return;
+      const res = Function('"use strict";return (' + expr + ')')();
+      document.getElementById('cHist').innerText = calcStr + ' =';
+      calcStr = String(Number.isInteger(res) ? res : parseFloat(res.toFixed(4)));
+      document.getElementById('cDisp').innerText = calcStr;
+    } catch {
+      document.getElementById('cDisp').innerText = 'Error';
+      calcStr = '';
+    }
+  }
+
+  /* Real Standalone Mobile Calendar Logic */
+  function renderMobCal() {
+    document.getElementById('mobCalTitle').innerText = `${MONTHS_HI[mobCalM]} ${mobCalY}`;
+    const firstDay = new Date(mobCalY, mobCalM, 1).getDay();
+    const totalDays = new Date(mobCalY, mobCalM + 1, 0).getDate();
+    let html = '';
+    for (let i = 0; i < firstDay; i++) html += `<div></div>`;
+    for (let d = 1; d <= totalDays; d++) {
+      const isToday = (d === now.getDate() && mobCalM === now.getMonth() && mobCalY === now.getFullYear());
+      const isSun = (new Date(mobCalY, mobCalM, d).getDay() === 0);
+      html += `<div class="cal-day ${isToday ? 'cal-today' : ''} ${isSun ? 'cal-sun' : ''}">${d}</div>`;
+    }
+    document.getElementById('mobCalGrid').innerHTML = html;
+  }
+  function shiftMobCal(delta) {
+    mobCalM += delta;
+    if (mobCalM < 0) { mobCalM = 11; mobCalY--; }
+    if (mobCalM > 11) { mobCalM = 0; mobCalY++; }
+    renderMobCal();
+  }
+  function resetMobCal() {
+    mobCalY = now.getFullYear();
+    mobCalM = now.getMonth();
+    renderMobCal();
+  }
+
+  function renderAll() {
+    const ym = document.getElementById('activeMonth').value || curMonth;
+    const { year, month, days } = getMonthDays(ym);
+    const s = db.settings;
+
+    document.body.setAttribute('data-theme', s.theme || 'light');
+    document.getElementById('themeBtn').innerText = s.theme === 'dark' ? '☀️' : '🌙';
+    document.getElementById('hdrAvatar').innerText = (s.name || 'M').trim().charAt(0).toUpperCase();
+
+    let p=0, a=0, hd=0, wo=0, h=0, ph=0, otSum=0;
+    const perDay = (Number(s.base) || 0) / 30;
+    const otRateHr = calcHourlyOtRate();
+    let sheetHtml = '';
+
+    for (let d = 1; d <= days; d++) {
+      const dk = `${ym}-${String(d).padStart(2,'0')}`;
+      const dt = new Date(year, month - 1, d);
+      const dayName = (s.lang === 'en' ? DAYS_EN : DAYS_HI)[dt.getDay()];
+      const defStatus = dt.getDay() === 0 ? 'WO' : 'P';
+      const rec = db.records[dk] || { status: defStatus, ot: 0 };
+      const st = rec.status; const ot = Number(rec.ot) || 0;
+      otSum += ot;
+      let earn = 0;
+      if (st === 'P') { p++; earn = perDay; }
+      else if (st === 'A') { a++; }
+      else if (st === 'HD') { hd++; earn = perDay * 0.5; }
+      else if (st === 'WO') { wo++; earn = perDay; }
+      else if (st === 'H') { h++; earn = perDay; }
+      else if (st === 'PH') { ph++; earn = perDay; }
+      earn += ot * otRateHr;
+
+      sheetHtml += `<tr>
+        <td><b>${String(d).padStart(2,'0')}</b></td>
+        <td style="color:var(--muted);">${dayName}</td>
+        <td><select class="st-sel c-${st}" onchange="updRow('${dk}', this.value, null)">
+          <option value="P" ${st==='P'?'selected':''}>P</option>
+          <option value="A" ${st==='A'?'selected':''}>A</option>
+          <option value="HD" ${st==='HD'?'selected':''}>HD</option>
+          <option value="WO" ${st==='WO'?'selected':''}>WO</option>
+          <option value="H" ${st==='H'?'selected':''}>H</option>
+          <option value="PH" ${st==='PH'?'selected':''}>PH</option>
+        </select></td>
+        <td><input type="number" class="ot-in" step="0.5" min="0" value="${ot}" onchange="updRow('${dk}', null, this.value)"></td>
+        <td><b>₹${Math.round(earn)}</b></td>
+      </tr>`;
+    }
+    document.getElementById('sheetBody').innerHTML = sheetHtml;
+
+    const paidDays = p + wo + h + ph + (hd * 0.5);
+    const workSal = Math.round(paidDays * perDay);
+    const otSal = Math.round(otSum * otRateHr);
+    const award = (a === 0 && p >= 15) ? (Number(s.award) || 0) : 0;
+    const gross = workSal + otSal + award;
+    const mExps = db.expenses.filter(e => e.month === ym);
+    const expSum = mExps.reduce((acc, x) => acc + (Number(x.amt)||0), 0);
+    const ded = Number(s.ded) || 0;
+    const net = gross - expSum - ded;
+    const pct = s.base > 0 ? Math.min(100, Math.round((gross / s.base) * 100)) : 0;
+
+    document.getElementById('heroNet').innerText = '₹' + net.toLocaleString('en-IN');
+    document.getElementById('heroWork').innerText = '₹' + workSal.toLocaleString('en-IN');
+    document.getElementById('heroOtAw').innerText = '₹' + (otSal + award).toLocaleString('en-IN');
+    document.getElementById('heroExp').innerText = '₹' + (expSum + ded).toLocaleString('en-IN');
+    document.getElementById('targetPct').innerText = pct + '%';
+    document.getElementById('progBar').style.width = pct + '%';
+    document.getElementById('targetTxt').innerText = `मासिक लक्ष्य: ₹${Number(s.base).toLocaleString('en-IN')} | सेविंग गोल: ₹${Number(s.goal).toLocaleString('en-IN')}`;
+    document.getElementById('cntP').innerText = p;
+    document.getElementById('cntA').innerText = a;
+    document.getElementById('cntLeave').innerText = Math.max(0, (Number(s.leaveMax)||12) - h);
+    document.getElementById('cntOT').innerText = otSum + 'h';
+
+    // Smart Duty Calendar
+    document.getElementById('calMonthLbl').innerText = ym;
+    const firstDay = new Date(year, month - 1, 1).getDay();
+    let calHtml = '';
+    for (let i = 0; i < firstDay; i++) calHtml += `<div></div>`;
+    for (let d = 1; d <= days; d++) {
+      const dk = `${ym}-${String(d).padStart(2,'0')}`;
+      const dt = new Date(year, month - 1, d);
+      const rec = db.records[dk] || { status: dt.getDay()===0 ? 'WO' : 'P', ot: 0 };
+      calHtml += `<div class="cal-day c-${rec.status}" onclick="openDayModal('${dk}','${rec.status}',${rec.ot})">${d}<small>${rec.status}${rec.ot>0?'+'+rec.ot:''}</small></div>`;
+    }
+    document.getElementById('calGrid').innerHTML = calHtml;
+    document.getElementById('holidayList').innerHTML = HOLIDAYS.map(x => `<div>• <b>${x.d}:</b> ${x.n}</div>`).join('');
+
+    // Expenses & Khata
+    document.getElementById('expTotalLbl').innerText = '₹' + expSum.toLocaleString('en-IN');
+    document.getElementById('expList').innerHTML = mExps.length ? mExps.map(e => `<div class="exp-item"><div><span class="tag">${e.cat}</span>${e.note||''}</div><div><b>₹${e.amt}</b> <button onclick="delExp(${e.id})" style="border:none;background:none;color:red;margin-left:6px;cursor:pointer;">✕</button></div></div>`).join('') : '<p style="font-size:12px;color:var(--muted);text-align:center;">कोई खर्च दर्ज नहीं है।</p>';
+    document.getElementById('khList').innerHTML = db.khata.length ? db.khata.map(k => `<div class="exp-item"><div><span class="tag">${k.type}</span>${k.name}</div><div><b>₹${k.amt}</b> <button onclick="delKhata(${k.id})" style="border:none;background:none;color:red;margin-left:6px;cursor:pointer;">✕</button></div></div>`).join('') : '<p style="font-size:12px;color:var(--muted);text-align:center;">डायरी खाली है।</p>';
+
+    // Salary Slip
+    document.getElementById('slipBox').innerHTML = `
+      <div style="text-align:center; font-weight:800; font-size:14px; border-bottom:1px solid var(--border); padding-bottom:6px; margin-bottom:6px;">डिजिटल सैलरी स्लिप (${ym})</div>
+      <div><b>नाम:</b> ${s.name}</div>
+      <div><b>ड्यूटी दिन:</b> ${paidDays} | <b>OT:</b> ${otSum} घंटे</div>
+      <div><b>ड्यूटी सैलरी:</b> ₹${workSal} | <b>OT + अवार्ड:</b> ₹${otSal + award}</div>
+      <div><b>कुल कमाई (Gross):</b> ₹${gross}</div>
+      <div><b>कटौती + खर्च + एडवांस:</b> ₹${expSum + ded}</div>
+      <div style="border-top:1px solid var(--border); margin-top:6px; padding-top:6px; font-weight:800; color:var(--primary);">नेट बचत / इन-हैंड: ₹${net}</div>
+    `;
+
+    // Checklist & Location
+    document.getElementById('checkListBox').innerHTML = CHECKLIST_ITEMS.map((item, idx) => `<div class="check-item"><input type="checkbox" ${db.checklist[idx]?'checked':''} onchange="db.checklist[${idx}]=this.checked;saveDB();"><span>${item}</span></div>`).join('');
+    document.getElementById('locStatus').innerText = db.loc ? `सेव लोकेशन: ${db.loc.lat.toFixed(4)}, ${db.loc.lng.toFixed(4)}` : 'अभी कोई लोकेशन सेव नहीं है।';
+
+    // Settings
+    document.getElementById('sName').value = s.name || '';
+    document.getElementById('sPin').value = s.pin || '';
+    document.getElementById('sBase').value = s.base;
+    document.getElementById('sAward').value = s.award;
+    document.getElementById('sOtMode').value = s.otMode;
+    document.getElementById('sOtRate').value = s.otRate;
+    document.getElementById('sLeaveMax').value = s.leaveMax || 12;
+    document.getElementById('sDed').value = s.ded;
+    document.getElementById('sGoal').value = s.goal || 5000;
+    genLetter();
+    renderMobCal();
+  }
+
+  function quickMark(st, addOt) {
+    const cur = db.records[todayKey] || { status: 'P', ot: 0 };
+    cur.status = st;
+    if (addOt > 0) cur.ot = (Number(cur.ot) || 0) + addOt;
+    db.records[todayKey] = cur;
+    saveDB();
+    alert(`आज (${todayKey}) अपडेट हो गया: ${st}${addOt>0?' + '+addOt+'h OT':''}`);
+  }
+
+  function updRow(dk, st, ot) {
+    const dt = new Date(dk);
+    const cur = db.records[dk] || { status: dt.getDay()===0?'WO':'P', ot: 0 };
+    if (st !== null) cur.status = st;
+    if (ot !== null) cur.ot = parseFloat(ot) || 0;
+    db.records[dk] = cur;
+    saveDB();
+  }
+
+  function openDayModal(dk, st, ot) {
+    editDateKey = dk;
+    document.getElementById('dmTitle').innerText = dk + ' अपडेट करें';
+    document.getElementById('dmStatus').value = st;
+    document.getElementById('dmOT').value = ot;
+    document.getElementById('dayModal').classList.remove('hidden');
+  }
+  function saveDayModal() { updRow(editDateKey, document.getElementById('dmStatus').value, document.getElementById('dmOT').value); document.getElementById('dayModal').classList.add('hidden'); }
+
+  function addExpense() {
+    const ym = document.getElementById('activeMonth').value || curMonth;
+    const amt = parseFloat(document.getElementById('expAmt').value) || 0;
+    if (amt <= 0) return alert('सही रकम लिखें');
+    db.expenses.unshift({ id: Date.now(), month: ym, cat: document.getElementById('expCat').value, amt, note: document.getElementById('expNote').value.trim() });
+    document.getElementById('expAmt').value = ''; document.getElementById('expNote').value = '';
+    saveDB();
+  }
+  function delExp(id) { db.expenses = db.expenses.filter(x => x.id !== id); saveDB(); }
+
+  function addKhata() {
+    const name = document.getElementById('khName').value.trim();
+    const amt = parseFloat(document.getElementById('khAmt').value) || 0;
+    if (!name || amt <= 0) return alert('नाम और रकम दोनों भरें');
+    db.khata.unshift({ id: Date.now(), name, amt, type: document.getElementById('khType').value });
+    document.getElementById('khName').value = ''; document.getElementById('khAmt').value = '';
+    saveDB();
+  }
+  function delKhata(id) { db.khata = db.khata.filter(x => x.id !== id); saveDB(); }
+
+  function calcSplit() {
+    const b = Number(document.getElementById('spBill').value) || 0;
+    const p = Math.max(1, Number(document.getElementById('spPeople').value) || 1);
+    document.getElementById('spRes').innerText = `हर एक के हिस्से: ₹${Math.round(b / p)}`;
+  }
+
+  function genLetter() {
+    const t = document.getElementById('appType').value;
+    const n = document.getElementById('appName').value.trim() || '[आपका नाम]';
+    const c = document.getElementById('appComp').value.trim() || '[कंपनी का नाम]';
+    const d = document.getElementById('appDate').value.trim() || '[तारीख]';
+    let txt = '';
+    if (t === 'leave') txt = `सेवा में,\nश्रीमान HR / सुपरवाइज़र जी,\n${c}\n\nविषय: छुट्टी हेतु आवेदन पत्र।\n\nमहोदय,\nनिवेदन है कि मुझे आवश्यक कार्य के कारण ${d} तक छुट्टी चाहिए। कृपया छुट्टी मंजूर करें।\n\nधन्यवाद,\n${n}`;
+    else if (t === 'sick') txt = `सेवा में,\nश्रीमान HR जी,\n${c}\n\nविषय: बीमारी के कारण छुट्टी हेतु।\n\nमहोदय,\nमेरी तबीयत ठीक नहीं होने के कारण मैं ${d} को ड्यूटी पर नहीं आ सकूँगा। कृपया अवकाश प्रदान करें।\n\nधन्यवाद,\n${n}`;
+    else if (t === 'adv') txt = `सेवा में,\nश्रीमान HR / अकाउंट विभाग,\n${c}\n\nविषय: एडवांस वेतन हेतु निवेदन।\n\nमहोदय,\nघर की ज़रूरत के कारण मुझे थोड़े एडवांस पैसे की आवश्यकता है। कृपया ${d} तक मदद करने की कृपा करें।\n\nधन्यवाद,\n${n}`;
+    else txt = `सेवा में,\nश्रीमान HR जी,\n${c}\n\nविषय: नौकरी छोड़ने (Resign) हेतु सूचना।\n\nमहोदय,\nव्यक्तिगत कारणों से मैं ${d} से अपनी ड्यूटी जारी नहीं रख पाऊँगा। कृपया मेरा त्यागपत्र स्वीकार करें।\n\nधन्यवाद,\n${n}`;
+    document.getElementById('appOut').value = txt;
+  }
+  function copyLetter() { navigator.clipboard.writeText(document.getElementById('appOut').value); alert('एप्लीकेशन कॉपी हो गई!'); }
+  function copySlip() { navigator.clipboard.writeText(document.getElementById('slipBox').innerText); alert('सैलरी स्लिप कॉपी हो गई!'); }
+
+  function runSalCalc() {
+    const sal = Number(document.getElementById('cSal').value) || 0;
+    const hrs = Number(document.getElementById('cOtHrs').value) || 0;
+    const otPay = hrs * calcHourlyOtRate();
+    const pf = Math.round(sal * 0.12);
+    document.getElementById('cSalRes').innerText = `अनुमानित PF (12%): ₹${pf} | OT कमाई: ₹${Math.round(otPay)} | कुल लगभग: ₹${Math.round(sal - pf + otPay)}`;
+  }
+
+  function calcAge() {
+    const v = document.getElementById('dobIn').value;
+    if (!v) return alert('जन्मतिथि चुनें');
+    const dob = new Date(v);
+    let y = now.getFullYear() - dob.getFullYear();
+    let m = now.getMonth() - dob.getMonth();
+    if (m < 0 || (m === 0 && now.getDate() < dob.getDate())) { y--; m += 12; }
+    document.getElementById('ageRes').innerText = `आपकी उम्र: ${y} साल, ${m} महीने`;
+  }
+
+  function saveGeoLoc() {
+    if (!navigator.geolocation) return alert('लोकेशन सपोर्ट नहीं है');
+    navigator.geolocation.getCurrentPosition(pos => {
+      db.loc = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+      saveDB(); alert('लोकेशन सेव हो गई!');
+    }, () => alert('कृपया लोकेशन परमिशन ऑन करें'));
+  }
+  function openGeoLoc() {
+    if (!db.loc) return alert('पहले अपनी लोकेशन सेव करें');
+    window.open(`https://www.google.com/maps?q=${db.loc.lat},${db.loc.lng}`, '_blank');
+  }
+
+  function openWithAd(url) {
+    pendingUrl = url;
+    document.getElementById('adModal').classList.remove('hidden');
+    let sec = 5;
+    const btn = document.getElementById('adCloseBtn');
+    const txt = document.getElementById('adTimerTxt');
+    btn.disabled = true; btn.innerText = `रुकें (${sec}s)...`;
+    txt.innerText = `कृपया ${sec} सेकंड रुकें, लिंक खुल रहा है...`;
+    const timer = setInterval(() => {
+      sec--;
+      if (sec <= 0) {
+        clearInterval(timer);
+        btn.disabled = false; btn.innerText = 'आगे बढ़ें (Open Link)';
+        txt.innerText = 'तैयार है! अब नीचे क्लिक करें।';
+      } else {
+        btn.innerText = `रुकें (${sec}s)...`;
+        txt.innerText = `कृपया ${sec} सेकंड रुकें, लिंक खुल रहा है...`;
+      }
+    }, 1000);
+  }
+  function finishAdRedirect() {
+    document.getElementById('adModal').classList.add('hidden');
+    if (pendingUrl) window.open(pendingUrl, '_blank');
+  }
+
+  function toggleVaultUI() {
+    document.getElementById('vaultSetup').classList.add('hidden');
+    document.getElementById('vaultUnlock').classList.add('hidden');
+    document.getElementById('vaultContent').classList.add('hidden');
+    if (!db.vault.pass) { document.getElementById('vaultSetup').classList.remove('hidden'); }
+    else if (!vaultOpen) { document.getElementById('vaultUnlock').classList.remove('hidden'); }
+    else { vaultOpen = false; document.getElementById('vaultLockBtn').innerText = 'खोलें / देखें'; }
+  }
+  function setupVault() {
+    const p = document.getElementById('vNewPass').value.trim();
+    const a = document.getElementById('vSecA').value.trim();
+    if (p.length < 4 || !a) return alert('पासवर्ड (4+ अंक) और जवाब दोनों भरें');
+    db.vault.pass = p; db.vault.q = document.getElementById('vSecQ').value; db.vault.a = a.toLowerCase();
+    vaultOpen = true; saveDB();
+    document.getElementById('vaultSetup').classList.add('hidden');
+    document.getElementById('vaultContent').classList.remove('hidden');
+    document.getElementById('vaultLockBtn').innerText = 'लॉक करें';
+  }
+  function unlockVault() {
+    if (document.getElementById('vTryPass').value.trim() === db.vault.pass) {
+      vaultOpen = true;
+      document.getElementById('vaultUnlock').classList.add('hidden');
+      document.getElementById('vaultContent').classList.remove('hidden');
+      document.getElementById('vaultLockBtn').innerText = 'लॉक करें';
+      document.getElementById('vUAN').value = db.vault.uan || '';
+      document.getElementById('vBank').value = db.vault.bank || '';
+      document.getElementById('vIFSC').value = db.vault.ifsc || '';
+      document.getElementById('vOther').value = db.vault.other || '';
+    } else alert('गलत पासवर्ड!');
+  }
+  function saveVaultData() {
+    db.vault.uan = document.getElementById('vUAN').value.trim();
+    db.vault.bank = document.getElementById('vBank').value.trim();
+    db.vault.ifsc = document.getElementById('vIFSC').value.trim();
+    db.vault.other = document.getElementById('vOther').value.trim();
+    saveDB(); alert('वॉल्ट डेटा सुरक्षित सेव हुआ!');
+  }
+  function forgotVault() {
+    const ans = prompt('सिक्योरिटी सवाल: ' + db.vault.q);
+    if (ans && ans.trim().toLowerCase() === db.vault.a) {
+      const np = prompt('सही जवाब! नया पासवर्ड (4-6 अंक) लिखें:');
+      if (np && np.length >= 4) { db.vault.pass = np.trim(); saveDB(); alert('पासवर्ड बदल गया!'); }
+    } else alert('जवाब गलत है!');
+  }
+  function resetVault() {
+    if (confirm('क्या आप वॉल्ट रीसेट करना चाहते हैं? इसमें सेव किए गए नंबर डिलीट हो जाएंगे (आपकी हाज़िरी और सैलरी सुरक्षित रहेगी)।')) {
+      db.vault = { pass: '', q: '', a: '', uan: '', bank: '', ifsc: '', other: '' };
+      vaultOpen = false; saveDB(); toggleVaultUI();
+    }
+  }
+
+  function saveSettings() {
+    const s = db.settings;
+    s.name = document.getElementById('sName').value.trim() || 'User';
+    s.pin = document.getElementById('sPin').value.trim();
+    s.base = Number(document.getElementById('sBase').value) || 0;
+    s.award = Number(document.getElementById('sAward').value) || 0;
+    s.otMode = document.getElementById('sOtMode').value;
+    s.otRate = Number(document.getElementById('sOtRate').value) || 0;
+    s.leaveMax = Number(document.getElementById('sLeaveMax').value) || 12;
+    s.ded = Number(document.getElementById('sDed').value) || 0;
+    s.goal = Number(document.getElementById('sGoal').value) || 5000;
+    saveDB(); alert('सभी सेटिंग्स सेव हो गईं!');
+  }
+
+  function exportCSV() {
+    const ym = document.getElementById('activeMonth').value || curMonth;
+    const { year, month, days } = getMonthDays(ym);
+    let csv = '\uFEFFDate,Day,Status,OT Hours\n';
+    for (let d = 1; d <= days; d++) {
+      const dk = `${ym}-${String(d).padStart(2,'0')}`;
+      const dt = new Date(year, month - 1, d);
+      const rec = db.records[dk] || { status: dt.getDay()===0?'WO':'P', ot: 0 };
+      csv += `${dk},${DAYS_EN[dt.getDay()]},${rec.status},${rec.ot}\n`;
+    }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+    a.download = `Meri_Duty_Ka_Hisab_${ym}.csv`;
+    a.click();
+  }
+
+  function exportJSON() {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' }));
+    a.download = 'meri_duty_ka_hisab_backup.json';
+    a.click();
+  }
+  function importJSON(e) {
+    const file = e.target.files[0]; if (!file) return;
+    const r = new FileReader();
+    r.onload = () => { try { db = JSON.parse(r.result); saveDB(); alert('बैकअप रिस्टोर हुआ!'); } catch { alert('गलत फ़ाइल!'); } };
+    r.readAsText(file);
+  }
+  function resetAll() { if (confirm('सारा ऐप डेटा हमेशा के लिए हटाना चाहते हैं?')) { localStorage.removeItem(KEY); location.reload(); } }
+
+  function goTab(id, btn) {
+    document.querySelectorAll('[id^="tab-"]').forEach(t => t.classList.add('hidden'));
+    document.getElementById('tab-' + id).classList.remove('hidden');
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active'); window.scrollTo(0, 0);
+  }
+  function showSub(id, btn) {
+    document.querySelectorAll('[id^="sub-"]').forEach(t => t.classList.add('hidden'));
+    document.getElementById('sub-' + id).classList.remove('hidden');
+    document.querySelectorAll('.sub-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  function toggleTheme() { db.settings.theme = db.settings.theme === 'dark' ? 'light' : 'dark'; saveDB(); }
+  function toggleLang() {
+    const en = db.settings.lang !== 'en';
+    db.settings.lang = en ? 'en' : 'hi';
+    document.getElementById('langBtn').innerText = en ? 'HI' : 'EN';
+    document.getElementById('nHome').innerText = en ? 'Sheet' : 'शीट';
+    document.getElementById('nCal').innerText = en ? 'Calendar' : 'कैलेंडर';
+    document.getElementById('nExp').innerText = en ? 'Expense' : 'खर्च';
+    document.getElementById('nTools').innerText = en ? 'Tools' : 'टूल्स';
+    document.getElementById('nSet').innerText = en ? 'Settings' : 'सेटिंग्स';
+    saveDB();
+  }
+  function unlockApp() {
+    if (document.getElementById('pinInput').value === db.settings.pin) document.getElementById('pinScreen').classList.add('hidden');
+    else alert('गलत PIN!');
+  }
+
+  if (db.settings.pin) document.getElementById('pinScreen').classList.remove('hidden');
+  renderAll();
+</script>
+</body>
+</html>
