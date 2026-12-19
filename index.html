@@ -2,7 +2,7 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>Meri Duty Ka Hisab - Salary & OT (JobMVN.com)</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
@@ -22,6 +22,8 @@
     --wo-col: #2563eb;
     --h-col: #7c3aed;
     --pub-col: #db2777;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
   }
   [data-theme="dark"] {
     --bg: #0b1120;
@@ -33,7 +35,12 @@
     --border: #334155;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
-  body { background: var(--bg); color: var(--text); padding-bottom: 135px; transition: background 0.2s, color 0.2s; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    padding-bottom: calc(92px + var(--safe-bottom));
+    transition: background 0.2s, color 0.2s;
+  }
 
   #splash-screen {
     position: fixed; inset: 0; width: 100%; height: 100%;
@@ -63,7 +70,9 @@
 
   header {
     background: linear-gradient(135deg, #0f766e, #115e59);
-    color: #fff; padding: 12px 16px; position: sticky; top: 0; z-index: 100;
+    color: #fff;
+    padding: calc(12px + var(--safe-top)) 16px 12px 16px;
+    position: sticky; top: 0; z-index: 100;
     display: flex; justify-content: space-between; align-items: center;
     box-shadow: 0 2px 10px rgba(0,0,0,0.15);
   }
@@ -101,11 +110,12 @@
   label { font-size: 12px; color: var(--muted); font-weight: 600; display: block; margin-bottom: 4px; }
   input, select, textarea { width: 100%; padding: 9px 10px; border: 1px solid var(--border); border-radius: 9px; background: var(--bg); color: var(--text); font-size: 14px; margin-bottom: 10px; outline: none; }
   input[readonly] { opacity: 0.9; font-weight: 700; }
-  textarea { resize: vertical; min-height: 150px; line-height: 1.5; }
+  textarea { resize: vertical; min-height: 90px; line-height: 1.5; }
   .btn { width: 100%; padding: 11px; border: none; border-radius: 10px; background: var(--primary); color: #fff; font-weight: 700; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
   .btn-sm { padding: 7px 10px; font-size: 12px; width: auto; }
   .btn-outline { background: transparent; border: 1.5px solid var(--primary); color: var(--primary); }
   .btn-danger { background: var(--a-col); }
+  .btn-wa { background: #16a34a; color: #fff; }
 
   .quick-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
   .q-btn { padding: 10px 4px; border: none; border-radius: 9px; font-weight: 800; font-size: 13px; color: #fff; cursor: pointer; }
@@ -182,17 +192,54 @@
   .custom-v-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 6px; margin-bottom: 8px; align-items: center; }
   .custom-v-row input { margin-bottom: 0; }
 
+  /* Resume Builder Styles */
+  .tpl-strip { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 10px; scrollbar-width: thin; }
+  .tpl-card {
+    min-width: 96px; flex-shrink: 0; border: 2px solid var(--border); border-radius: 10px;
+    padding: 8px 6px; text-align: center; cursor: pointer; background: var(--bg);
+    transition: border-color 0.2s, transform 0.15s;
+  }
+  .tpl-card.active { border-color: var(--primary); background: var(--primary-light); transform: translateY(-2px); }
+  .tpl-thumb { height: 48px; border-radius: 6px; margin-bottom: 6px; border: 1px solid rgba(0,0,0,0.1); overflow: hidden; display: flex; flex-direction: column; background: #fff; }
+  .tpl-name { font-size: 10.5px; font-weight: 800; color: var(--text); line-height: 1.2; }
+  .tpl-free { font-size: 9px; color: #16a34a; font-weight: 800; margin-top: 2px; }
+
+  .res-row-box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin-bottom: 8px; position: relative; }
+  .res-del-btn { position: absolute; top: 6px; right: 6px; background: #dc2626; color: #fff; border: none; border-radius: 6px; padding: 2px 7px; font-size: 11px; font-weight: 700; cursor: pointer; }
+
+  .a4-preview-wrap {
+    background: #cbd5e1; padding: 10px; border-radius: 12px; overflow-x: auto;
+    display: flex; justify-content: center;
+  }
+  .a4-page {
+    width: 100%; max-width: 595px; min-height: 760px; background: #ffffff; color: #0f172a;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.18); font-size: 11.5px; line-height: 1.45;
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  .a4-page h1 { font-size: 20px; line-height: 1.2; margin-bottom: 2px; }
+  .a4-page h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.6px; margin: 10px 0 5px; padding-bottom: 3px; }
+  .a4-page ul { padding-left: 16px; margin: 4px 0; }
+  .a4-page li { margin-bottom: 3px; }
+  .a4-meta { font-size: 10.5px; opacity: 0.9; line-height: 1.4; }
+  .a4-item { margin-bottom: 6px; }
+  .a4-item-top { display: flex; justify-content: space-between; font-weight: 700; gap: 8px; }
+  .a4-skills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+  .a4-skill-chip { background: #e2e8f0; color: #0f172a; padding: 2px 7px; border-radius: 4px; font-size: 10px; font-weight: 700; }
+
+  /* Auto-Adjust Bottom Nav (Safe Area for 3-Button Nav & Gesture Phones) */
   .bottom-nav {
     position: fixed; bottom: 0; left: 0; right: 0; background: var(--card);
     border-top: 1px solid var(--border); display: flex; z-index: 150;
-    box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.08);
+    padding-bottom: constant(safe-area-inset-bottom);
+    padding-bottom: var(--safe-bottom);
   }
   .nav-btn {
     flex: 1; border: none; background: transparent; color: var(--muted);
-    padding: 8px 2px; font-size: 10px; font-weight: 700; cursor: pointer;
-    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    padding: 8px 1px 7px; font-size: 9.5px; font-weight: 700; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0;
   }
-  .nav-btn span.ico { font-size: 17px; line-height: 1; }
+  .nav-btn span.ico { font-size: 16px; line-height: 1; }
   .nav-btn.active { color: var(--primary); }
 
   .admob-bar {
@@ -217,7 +264,7 @@
 <div id="splash-screen">
   <div class="splash-logo">₹</div>
   <div class="splash-title">Meri Duty Ka Hisab</div>
-  <div class="splash-sub">Salary • OT • Expense • 100% Offline</div>
+  <div class="splash-sub">Salary • OT • Expense • Resume • 100% Offline</div>
   <div class="splash-loader"></div>
 </div>
 
@@ -235,13 +282,13 @@
   </div>
 </div>
 
-<!-- 5-Second Ad Preview Modal -->
+<!-- 5-Second Ad Preview Modal (Links + Resume PDF/WhatsApp) -->
 <div id="adModal" class="overlay hidden">
   <div class="modal" style="text-align:center;">
     <span class="tag">Google AdMob Interstitial Preview</span>
     <div style="background:var(--bg); border:1px dashed var(--muted); border-radius:12px; padding:24px 12px; margin:12px 0;">
       <div style="font-size:28px;">📢</div>
-      <p style="font-size:13px; font-weight:700; margin-top:6px;">विज्ञापन प्रीव्यू</p>
+      <p id="adTitleTxt" style="font-size:13px; font-weight:700; margin-top:6px;">विज्ञापन प्रीव्यू</p>
       <p id="adTimerTxt" style="font-size:12px; color:var(--primary); font-weight:700; margin-top:6px;">कृपया 5 सेकंड रुकें...</p>
     </div>
     <button class="btn" id="adCloseBtn" disabled onclick="finishAdRedirect()">रुकें...</button>
@@ -443,7 +490,116 @@
     </div>
   </div>
 
-  <!-- TAB 4: ALL-IN-ONE MOBILE TOOLS & TRAVEL HUB -->
+  <!-- TAB 4 (NEW): FREE A4 RESUME BUILDER (10 TEMPLATES, OFFLINE + LOCAL SAVE) -->
+  <div id="tab-resume" class="hidden">
+    <div class="card">
+      <div class="card-title">
+        <span>🎨 10 फ्री A4 रिज्यूमे टेम्पलेट चुनें</span>
+        <small style="color:#16a34a; font-weight:800;">100% Free • Offline</small>
+      </div>
+      <p style="font-size:11px; color:var(--muted); margin-bottom:8px;">पहले टेम्पलेट चुनें या पहले फॉर्म भरें—आपका डेटा आपके फोन में ही सुरक्षित सेव रहेगा।</p>
+      <div class="tpl-strip" id="tplStrip"></div>
+    </div>
+
+    <div class="sub-tabs">
+      <button class="sub-tab active" id="resTabFormBtn" onclick="switchResumeView('form', this)">📝 1. फॉर्म भरें (Details)</button>
+      <button class="sub-tab" id="resTabPrevBtn" onclick="switchResumeView('preview', this)">👁️ 2. A4 प्रीव्यू व डाउनलोड</button>
+    </div>
+
+    <!-- Resume Form -->
+    <div id="res-view-form">
+      <div class="card">
+        <div class="card-title"><span>👤 पर्सनल डिटेल्स (Personal Info)</span></div>
+        <div class="grid-2">
+          <div><label>पूरा नाम (Full Name)</label><input type="text" id="rName" placeholder="e.g. Rahul Kumar" oninput="syncResumeField('name', this.value)"></div>
+          <div><label>पोस्ट / जॉब रोल (Job Role)</label><input type="text" id="rRole" placeholder="e.g. Machine Operator / Helper" oninput="syncResumeField('role', this.value)"></div>
+          <div><label>मोबाइल नंबर (Mobile)</label><input type="tel" id="rPhone" placeholder="e.g. 9876543210" oninput="syncResumeField('phone', this.value)"></div>
+          <div><label>ईमेल आईडी (Email)</label><input type="email" id="rEmail" placeholder="e.g. rahul@gmail.com" oninput="syncResumeField('email', this.value)"></div>
+          <div><label>पिता का नाम (Father's Name)</label><input type="text" id="rFather" placeholder="e.g. Ramesh Kumar" oninput="syncResumeField('father', this.value)"></div>
+          <div><label>जन्मतिथि (Date of Birth)</label><input type="date" id="rDob" oninput="syncResumeField('dob', this.value)"></div>
+          <div>
+            <label>लिंग (Gender)</label>
+            <select id="rGender" onchange="syncResumeField('gender', this.value)">
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div>
+            <label>वैवाहिक स्थिति (Marital Status)</label>
+            <select id="rMarital" onchange="syncResumeField('marital', this.value)">
+              <option value="Unmarried">Unmarried</option>
+              <option value="Married">Married</option>
+            </select>
+          </div>
+        </div>
+        <label>पूरा पता (Full Address)</label>
+        <input type="text" id="rAddress" placeholder="Vill/House No, Post, District, State, Pin Code" oninput="syncResumeField('address', this.value)">
+        <div class="grid-2">
+          <div><label>भाषाएँ (Languages Known)</label><input type="text" id="rLangs" placeholder="Hindi, English" oninput="syncResumeField('langs', this.value)"></div>
+          <div><label>राष्ट्रीयता (Nationality)</label><input type="text" id="rNation" placeholder="Indian" oninput="syncResumeField('nation', this.value)"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>🎯 करियर ऑब्जेक्टिव (Career Objective)</span>
+          <button class="btn btn-sm btn-outline" onclick="autoFillObjective()">⚡ ऑटो भरें</button>
+        </div>
+        <textarea id="rObj" placeholder="To work in a reputed organization where I can use my skills and grow professionally..." oninput="syncResumeField('objective', this.value)"></textarea>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>🎓 पढ़ाई / क्वालिफिकेशन (Education)</span>
+          <button class="btn btn-sm btn-outline" onclick="addResumeEdu()">+ जोड़ें</button>
+        </div>
+        <div id="rEduList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>💼 काम का अनुभव (Work Experience)</span>
+          <button class="btn btn-sm btn-outline" onclick="addResumeExp()">+ जोड़ें</button>
+        </div>
+        <p style="font-size:11px; color:var(--muted); margin-bottom:8px;">अगर आप फ्रेशर हैं, तो नीचे कोई एंट्री न जोड़ें—रिज्यूमे में अपने आप "Fresher" दिखेगा।</p>
+        <div id="rExpList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>🛠️ स्किल्स व डिक्लेरेशन (Skills & Declaration)</span></div>
+        <label>मुख्य स्किल्स (कॉमा लगाकर लिखें)</label>
+        <input type="text" id="rSkills" placeholder="e.g. Machine Operating, Quality Check, Team Work, MS Excel" oninput="syncResumeField('skills', this.value)">
+        <label>डिक्लेरेशन (Declaration)</label>
+        <textarea id="rDecl" style="min-height:65px;" oninput="syncResumeField('declaration', this.value)"></textarea>
+        <div class="grid-2">
+          <div><label>स्थान (Place)</label><input type="text" id="rPlace" placeholder="e.g. Noida / Tapukara" oninput="syncResumeField('place', this.value)"></div>
+          <div><label>तारीख (Date)</label><input type="date" id="rDate" oninput="syncResumeField('date', this.value)"></div>
+        </div>
+        <button class="btn" onclick="switchResumeView('preview', document.getElementById('resTabPrevBtn'))">👁️ पूरा A4 रिज्यूमे प्रीव्यू देखें</button>
+      </div>
+    </div>
+
+    <!-- Resume A4 Preview + Download & WhatsApp Share -->
+    <div id="res-view-preview" class="hidden">
+      <div class="card">
+        <div class="card-title">
+          <span>📄 लाइव A4 रिज्यूमे प्रीव्यू</span>
+          <span class="tag" id="activeTplBadge">Classic Blue</span>
+        </div>
+        <div class="a4-preview-wrap">
+          <div class="a4-page" id="a4Preview"></div>
+        </div>
+        <div class="grid-2" style="margin-top:12px;">
+          <button class="btn btn-danger" onclick="downloadResumeWithAd()">📥 PDF डाउनलोड</button>
+          <button class="btn btn-wa" onclick="shareResumeWhatsAppWithAd()">📲 WhatsApp शेयर</button>
+        </div>
+        <p style="font-size:10.5px; color:var(--muted); text-align:center; margin-top:8px;">डाउनलोड और WhatsApp शेयर (PDF) से पहले एक छोटा विज्ञापन दिखेगा। आपका रिज्यूमे फोन में ऑटो-सेव है।</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 5: ALL-IN-ONE MOBILE TOOLS & TRAVEL HUB -->
   <div id="tab-tools" class="hidden">
     <div class="sub-tabs">
       <button class="sub-tab active" onclick="showSub('mobcalc', this)">🧮 कैलकुलेटर</button>
@@ -536,7 +692,7 @@
       <input type="text" id="appComp" placeholder="प्रोफ़ाइल से आएगा" oninput="genLetter()">
       <label>तारीख / अवधि / कारण</label>
       <input type="text" id="appDate" placeholder="उदा. 20 से 22 तारीख तक" oninput="genLetter()">
-      <textarea id="appOut" readonly></textarea>
+      <textarea id="appOut" style="min-height:150px;" readonly></textarea>
       <button class="btn" onclick="copyLetter()">📋 कॉपी करें (WhatsApp / ईमेल के लिए)</button>
     </div>
 
@@ -583,7 +739,7 @@
     </div>
   </div>
 
-  <!-- TAB 5: SETTINGS, LANGUAGE/THEME & SECRET VAULT -->
+  <!-- TAB 6: SETTINGS, LANGUAGE/THEME & SECRET VAULT -->
   <div id="tab-set" class="hidden">
 
     <!-- Language & Dark Mode Controls (ONLY inside Settings) -->
@@ -714,6 +870,7 @@
   <button class="nav-btn active" onclick="goTab('home', this)"><span class="ico">📊</span><span id="nHome">शीट</span></button>
   <button class="nav-btn" onclick="goTab('cal', this)"><span class="ico">📅</span><span id="nCal">कैलेंडर</span></button>
   <button class="nav-btn" onclick="goTab('exp', this)"><span class="ico">💸</span><span id="nExp">खर्च</span></button>
+  <button class="nav-btn" onclick="goTab('resume', this)"><span class="ico">📄</span><span id="nResume">रिज्यूमे</span></button>
   <button class="nav-btn" onclick="goTab('tools', this)"><span class="ico">🧰</span><span id="nTools">टूल्स</span></button>
   <button class="nav-btn" onclick="goTab('set', this)"><span class="ico">⚙️</span><span id="nSet">सेटिंग्स</span></button>
 </nav>
@@ -725,6 +882,13 @@
       if (splash) splash.classList.add('hide');
     }, 1500);
   });
+
+  /* Safe-Area Auto-Adjust Helper for Android WebView (3-button vs Gesture Nav) */
+  function applySafeInsets(topPx, bottomPx) {
+    if (typeof topPx === 'number') document.documentElement.style.setProperty('--safe-top', topPx + 'px');
+    if (typeof bottomPx === 'number') document.documentElement.style.setProperty('--safe-bottom', bottomPx + 'px');
+  }
+  window.applySafeInsets = applySafeInsets;
 
   const KEY = 'meri_duty_ka_hisab_v1';
   const DAYS_HI = ['रवि','सोम','मंगल','बुध','गुरु','शुक्र','शनि'];
@@ -746,9 +910,38 @@
   ];
   const CHECKLIST_ITEMS = ['10वीं / 12वीं मार्कशीट', 'पासपोर्ट साइज़ फोटो (4)', 'बैंक पासबुक की कॉपी', 'रिज्यूमे (Resume) की कॉपी', 'पेन व फोन चार्जर'];
 
+  const RESUME_TEMPLATES = [
+    { id: 'classic',    name: 'Classic Blue',    primary: '#1d4ed8', light: '#eff6ff', headerBg: '#ffffff', headerTxt: '#1d4ed8', layout: 'standard' },
+    { id: 'modern',     name: 'Modern Teal',     primary: '#0f766e', light: '#f0fdfa', headerBg: '#0f766e', headerTxt: '#ffffff', layout: 'banner' },
+    { id: 'minimal',    name: 'Clean B&W',       primary: '#111827', light: '#f3f4f6', headerBg: '#ffffff', headerTxt: '#111827', layout: 'minimal' },
+    { id: 'sidebar',    name: 'Navy Sidebar',    primary: '#1e293b', light: '#f1f5f9', headerBg: '#1e293b', headerTxt: '#ffffff', layout: 'sidebar' },
+    { id: 'corporate',  name: 'Corporate Box',   primary: '#0369a1', light: '#f0f9ff', headerBg: '#ffffff', headerTxt: '#0369a1', layout: 'boxed' },
+    { id: 'industrial', name: 'Tech Slate',      primary: '#b45309', light: '#fffbeb', headerBg: '#1e293b', headerTxt: '#fbbf24', layout: 'banner' },
+    { id: 'fresher',    name: 'Fresh Green',     primary: '#15803d', light: '#f0fdf4', headerBg: '#15803d', headerTxt: '#ffffff', layout: 'banner' },
+    { id: 'compact',    name: 'Compact Pro',     primary: '#4338ca', light: '#eef2ff', headerBg: '#ffffff', headerTxt: '#312e81', layout: 'standard' },
+    { id: 'elegant',    name: 'Formal Serif',    primary: '#7f1d1d', light: '#fef2f2', headerBg: '#ffffff', headerTxt: '#7f1d1d', layout: 'serif' },
+    { id: 'bold',       name: 'Bold Indigo',     primary: '#4f46e5', light: '#eef2ff', headerBg: '#312e81', headerTxt: '#ffffff', layout: 'banner' }
+  ];
+
+  const DEFAULT_RESUME = {
+    template: 'classic',
+    name: '', role: '', phone: '', email: '', father: '', dob: '',
+    gender: 'Male', marital: 'Unmarried', address: '', langs: 'Hindi, English', nation: 'Indian',
+    objective: 'To obtain a responsible position in a growth-oriented organization where I can utilize my skills, dedication, and hard work for the success of the company.',
+    edu: [
+      { degree: '12th (Intermediate)', board: '', year: '', score: '' },
+      { degree: '10th (High School)', board: '', year: '', score: '' }
+    ],
+    exp: [],
+    skills: 'Hardworking, Punctual, Team Work, Basic Computer',
+    declaration: 'I hereby declare that all the above information is true and correct to the best of my knowledge and belief.',
+    place: '', date: ''
+  };
+
   let db = JSON.parse(localStorage.getItem(KEY)) || {
     records: {}, events: {}, expenses: [], khata: [], checklist: {}, loc: null,
     vault: { pass: '', q: '', a: '', uan: '', aadhaar: '', bank: '', ifsc: '', other: '', custom: [] },
+    resume: JSON.parse(JSON.stringify(DEFAULT_RESUME)),
     settings: {
       name: '', punchId: '', company: '', joinDate: '', pin: '', base: 15000,
       award: 1000, nightAward: 0, specialAward: 0,
@@ -758,10 +951,15 @@
   };
   if (!db.vault.custom) db.vault.custom = [];
   if (!db.events) db.events = {};
+  if (!db.resume) db.resume = JSON.parse(JSON.stringify(DEFAULT_RESUME));
+  if (!Array.isArray(db.resume.edu)) db.resume.edu = [];
+  if (!Array.isArray(db.resume.exp)) db.resume.exp = [];
 
   let currentTab = 'home';
   let editDateKey = '';
   let pendingUrl = '';
+  let pendingAdCallback = null;
+  let adTimerInterval = null;
   let vaultOpen = false;
 
   const now = new Date();
@@ -775,6 +973,7 @@
   document.getElementById('dailyTip').innerText = TIPS[now.getDate() % TIPS.length];
 
   function saveDB() { localStorage.setItem(KEY, JSON.stringify(db)); renderAll(); }
+  function saveDBSilent() { localStorage.setItem(KEY, JSON.stringify(db)); }
   function getMonthDays(ym) { const [y, m] = ym.split('-').map(Number); return { year: y, month: m, days: new Date(y, m, 0).getDate() }; }
   function calcHourlyOtRate() {
     const s = db.settings;
@@ -915,14 +1114,642 @@
   }
   function applyLang(l) {
     db.settings.lang = l;
-    const en = l === 'en';
-    document.getElementById('nHome').innerText = en ? 'Sheet' : 'शीट';
-    document.getElementById('nCal').innerText = en ? 'Calendar' : 'कैलेंडर';
-    document.getElementById('nExp').innerText = en ? 'Expense' : 'खर्च';
-    document.getElementById('nTools').innerText = en ? 'Tools' : 'टूल्स';
-    document.getElementById('nSet').innerText = en ? 'Settings' : 'सेटिंग्स';
     saveDB();
   }
+
+  /* ==================== RESUME BUILDER MODULE ==================== */
+  function escHtml(str) {
+    return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function renderResumeTemplatesStrip() {
+    const strip = document.getElementById('tplStrip');
+    if (!strip) return;
+    const activeId = db.resume.template || 'classic';
+    strip.innerHTML = RESUME_TEMPLATES.map(t => `
+      <div class="tpl-card ${t.id === activeId ? 'active' : ''}" onclick="selectResumeTemplate('${t.id}')">
+        <div class="tpl-thumb" style="${t.layout === 'boxed' ? 'border:2px solid '+t.primary : ''}">
+          ${t.layout === 'sidebar'
+            ? `<div style="display:flex;height:100%;"><div style="width:34%;background:${t.primary};"></div><div style="flex:1;padding:4px;"><div style="height:5px;background:${t.primary};width:70%;margin-bottom:3px;"></div><div style="height:3px;background:#cbd5e1;width:90%;margin-bottom:2px;"></div><div style="height:3px;background:#cbd5e1;width:80%;"></div></div></div>`
+            : `<div style="height:16px;background:${t.headerBg === '#ffffff' ? t.light : t.headerBg};border-bottom:2px solid ${t.primary};"></div>
+               <div style="padding:4px;"><div style="height:3px;background:${t.primary};width:55%;margin-bottom:3px;"></div><div style="height:3px;background:#cbd5e1;width:90%;margin-bottom:2px;"></div><div style="height:3px;background:#cbd5e1;width:75%;"></div></div>`
+          }
+        </div>
+        <div class="tpl-name">${t.name}</div>
+        <div class="tpl-free">FREE</div>
+      </div>
+    `).join('');
+  }
+
+  function selectResumeTemplate(id) {
+    db.resume.template = id;
+    saveDBSilent();
+    renderResumeTemplatesStrip();
+    renderResumePreview();
+  }
+
+  function switchResumeView(view, btn) {
+    document.getElementById('res-view-form').classList.toggle('hidden', view !== 'form');
+    document.getElementById('res-view-preview').classList.toggle('hidden', view !== 'preview');
+    document.getElementById('resTabFormBtn').classList.toggle('active', view === 'form');
+    document.getElementById('resTabPrevBtn').classList.toggle('active', view === 'preview');
+    if (view === 'preview') renderResumePreview();
+  }
+
+  function syncResumeField(field, val) {
+    db.resume[field] = val;
+    saveDBSilent();
+    renderResumePreview();
+  }
+
+  function autoFillObjective() {
+    const role = (db.resume.role || 'a suitable').trim();
+    const txt = `To work as ${role} in a reputed organization where I can utilize my skills, dedication, and hard work to contribute to company growth while enhancing my own experience.`;
+    db.resume.objective = txt;
+    document.getElementById('rObj').value = txt;
+    saveDBSilent();
+    renderResumePreview();
+  }
+
+  function addResumeEdu() {
+    db.resume.edu.push({ degree: '', board: '', year: '', score: '' });
+    saveDBSilent();
+    renderResumeEduList();
+    renderResumePreview();
+  }
+  function delResumeEdu(idx) {
+    db.resume.edu.splice(idx, 1);
+    saveDBSilent();
+    renderResumeEduList();
+    renderResumePreview();
+  }
+  function updResumeEdu(idx, key, val) {
+    if (!db.resume.edu[idx]) return;
+    db.resume.edu[idx][key] = val;
+    saveDBSilent();
+    renderResumePreview();
+  }
+  function renderResumeEduList() {
+    const box = document.getElementById('rEduList');
+    if (!box) return;
+    if (!db.resume.edu.length) {
+      box.innerHTML = '<p style="font-size:12px;color:var(--muted);text-align:center;">कोई क्वालिफिकेशन नहीं जोड़ी गई। ऊपर "+ जोड़ें" पर क्लिक करें।</p>';
+      return;
+    }
+    box.innerHTML = db.resume.edu.map((e, i) => `
+      <div class="res-row-box">
+        <button class="res-del-btn" onclick="delResumeEdu(${i})">✕</button>
+        <div class="grid-2">
+          <div><label>कक्षा / डिग्री (Class / Degree)</label><input type="text" value="${escHtml(e.degree)}" placeholder="10th / 12th / ITI / B.A." oninput="updResumeEdu(${i},'degree',this.value)"></div>
+          <div><label>पासिंग वर्ष (Year)</label><input type="text" value="${escHtml(e.year)}" placeholder="e.g. 2022" oninput="updResumeEdu(${i},'year',this.value)"></div>
+          <div><label>बोर्ड / कॉलेज (Board / Univ)</label><input type="text" value="${escHtml(e.board)}" placeholder="e.g. UP Board / NCVT" oninput="updResumeEdu(${i},'board',this.value)"></div>
+          <div><label>प्रतिशत / ग्रेड (%)</label><input type="text" value="${escHtml(e.score)}" placeholder="e.g. 72%" oninput="updResumeEdu(${i},'score',this.value)"></div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function addResumeExp() {
+    db.resume.exp.push({ company: '', role: '', duration: '', desc: '' });
+    saveDBSilent();
+    renderResumeExpList();
+    renderResumePreview();
+  }
+  function delResumeExp(idx) {
+    db.resume.exp.splice(idx, 1);
+    saveDBSilent();
+    renderResumeExpList();
+    renderResumePreview();
+  }
+  function updResumeExp(idx, key, val) {
+    if (!db.resume.exp[idx]) return;
+    db.resume.exp[idx][key] = val;
+    saveDBSilent();
+    renderResumePreview();
+  }
+  function renderResumeExpList() {
+    const box = document.getElementById('rExpList');
+    if (!box) return;
+    if (!db.resume.exp.length) {
+      box.innerHTML = '<p style="font-size:12px;color:var(--muted);text-align:center;">अभी कोई अनुभव नहीं जोड़ा गया (Fresher दिखेगा)।</p>';
+      return;
+    }
+    box.innerHTML = db.resume.exp.map((x, i) => `
+      <div class="res-row-box">
+        <button class="res-del-btn" onclick="delResumeExp(${i})">✕</button>
+        <div class="grid-2">
+          <div><label>कंपनी का नाम (Company)</label><input type="text" value="${escHtml(x.company)}" placeholder="e.g. Dixon Technologies" oninput="updResumeExp(${i},'company',this.value)"></div>
+          <div><label>पद / काम (Role)</label><input type="text" value="${escHtml(x.role)}" placeholder="e.g. Production Operator" oninput="updResumeExp(${i},'role',this.value)"></div>
+        </div>
+        <label>अवधि (Duration)</label>
+        <input type="text" value="${escHtml(x.duration)}" placeholder="e.g. Jan 2023 - Dec 2025 (2 Years)" oninput="updResumeExp(${i},'duration',this.value)">
+        <label>काम का विवरण (Work Details)</label>
+        <input type="text" value="${escHtml(x.desc)}" placeholder="e.g. Assembly line operation, quality inspection" oninput="updResumeExp(${i},'desc',this.value)">
+      </div>
+    `).join('');
+  }
+
+  function populateResumeForm() {
+    const r = db.resume;
+    if (!r.name && db.settings.name) r.name = db.settings.name;
+    if (!r.date) r.date = todayKey;
+    document.getElementById('rName').value = r.name || '';
+    document.getElementById('rRole').value = r.role || '';
+    document.getElementById('rPhone').value = r.phone || '';
+    document.getElementById('rEmail').value = r.email || '';
+    document.getElementById('rFather').value = r.father || '';
+    document.getElementById('rDob').value = r.dob || '';
+    document.getElementById('rGender').value = r.gender || 'Male';
+    document.getElementById('rMarital').value = r.marital || 'Unmarried';
+    document.getElementById('rAddress').value = r.address || '';
+    document.getElementById('rLangs').value = r.langs || '';
+    document.getElementById('rNation').value = r.nation || 'Indian';
+    document.getElementById('rObj').value = r.objective || '';
+    document.getElementById('rSkills').value = r.skills || '';
+    document.getElementById('rDecl').value = r.declaration || '';
+    document.getElementById('rPlace').value = r.place || '';
+    document.getElementById('rDate').value = r.date || todayKey;
+    renderResumeTemplatesStrip();
+    renderResumeEduList();
+    renderResumeExpList();
+    renderResumePreview();
+  }
+
+  function getActiveTpl() {
+    return RESUME_TEMPLATES.find(t => t.id === (db.resume.template || 'classic')) || RESUME_TEMPLATES[0];
+  }
+
+  function renderResumePreview() {
+    const box = document.getElementById('a4Preview');
+    if (!box) return;
+    const r = db.resume;
+    const t = getActiveTpl();
+    const badge = document.getElementById('activeTplBadge');
+    if (badge) badge.innerText = t.name;
+
+    const name = escHtml(r.name || 'YOUR FULL NAME');
+    const role = escHtml(r.role || 'Target Job Role');
+    const skillsArr = (r.skills || '').split(',').map(s => s.trim()).filter(Boolean);
+    const validEdu = (r.edu || []).filter(e => e.degree || e.board || e.year || e.score);
+    const validExp = (r.exp || []).filter(x => x.company || x.role || x.duration || x.desc);
+
+    const fontFam = t.layout === 'serif' ? "Georgia, 'Times New Roman', serif" : "system-ui, -apple-system, 'Segoe UI', sans-serif";
+    const secHeadStyle = `color:${t.primary}; border-bottom:1.5px solid ${t.primary};`;
+
+    const eduHtml = validEdu.length
+      ? validEdu.map(e => `<div class="a4-item"><div class="a4-item-top"><span>${escHtml(e.degree || '-')}</span><span>${escHtml(e.year || '')}</span></div><div style="color:#475569;font-size:10.5px;">${escHtml(e.board || '')}${e.score ? ' • Score: '+escHtml(e.score) : ''}</div></div>`).join('')
+      : '<div style="color:#64748b;">Details not added yet</div>';
+
+    const expHtml = validExp.length
+      ? validExp.map(x => `<div class="a4-item"><div class="a4-item-top"><span>${escHtml(x.role || 'Employee')} — ${escHtml(x.company || '')}</span><span>${escHtml(x.duration || '')}</span></div>${x.desc ? `<div style="color:#334155;font-size:10.5px;">${escHtml(x.desc)}</div>` : ''}</div>`).join('')
+      : '<div class="a4-item"><b>Fresher</b> — Ready to learn and contribute effectively from day one.</div>';
+
+    const skillsHtml = skillsArr.length
+      ? `<div class="a4-skills">${skillsArr.map(s => `<span class="a4-skill-chip" style="background:${t.light};color:${t.primary};border:1px solid ${t.primary}33;">${escHtml(s)}</span>`).join('')}</div>`
+      : '';
+
+    const personalHtml = `
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;font-size:10.5px;">
+        <div><b>Father's Name:</b> ${escHtml(r.father || '-')}</div>
+        <div><b>Date of Birth:</b> ${escHtml(r.dob || '-')}</div>
+        <div><b>Gender:</b> ${escHtml(r.gender || '-')}</div>
+        <div><b>Marital Status:</b> ${escHtml(r.marital || '-')}</div>
+        <div><b>Languages:</b> ${escHtml(r.langs || '-')}</div>
+        <div><b>Nationality:</b> ${escHtml(r.nation || 'Indian')}</div>
+      </div>
+    `;
+
+    const footerHtml = `
+      <div style="margin-top:auto; padding-top:12px;">
+        <h2 style="${secHeadStyle}">Declaration</h2>
+        <p style="font-size:10.5px; color:#334155;">${escHtml(r.declaration || '')}</p>
+        <div style="display:flex; justify-content:space-between; margin-top:16px; font-size:10.5px; font-weight:700;">
+          <div>Place: ${escHtml(r.place || '________')}<br>Date: ${escHtml(r.date || todayKey)}</div>
+          <div style="text-align:right; align-self:flex-end;">(${name})</div>
+        </div>
+      </div>
+    `;
+
+    if (t.layout === 'sidebar') {
+      box.style.fontFamily = fontFam;
+      box.style.border = 'none';
+      box.innerHTML = `
+        <div style="display:flex; flex:1; min-height:760px;">
+          <div style="width:34%; background:${t.headerBg}; color:#fff; padding:18px 12px; display:flex; flex-direction:column; gap:12px;">
+            <div>
+              <h1 style="font-size:17px; color:#fff;">${name}</h1>
+              <div style="font-size:11px; color:#94a3b8; font-weight:600;">${role}</div>
+            </div>
+            <div style="border-top:1px solid rgba(255,255,255,0.2); padding-top:8px; font-size:10px; line-height:1.6;">
+              <div style="font-weight:800; color:#5eead4; margin-bottom:4px;">CONTACT</div>
+              ${r.phone ? `<div>📞 ${escHtml(r.phone)}</div>` : ''}
+              ${r.email ? `<div>✉️ ${escHtml(r.email)}</div>` : ''}
+              ${r.address ? `<div>📍 ${escHtml(r.address)}</div>` : ''}
+            </div>
+            <div style="border-top:1px solid rgba(255,255,255,0.2); padding-top:8px; font-size:10px; line-height:1.6;">
+              <div style="font-weight:800; color:#5eead4; margin-bottom:4px;">SKILLS</div>
+              ${skillsArr.map(s => `<div>• ${escHtml(s)}</div>`).join('') || '<div>• Hardworking</div>'}
+            </div>
+            <div style="border-top:1px solid rgba(255,255,255,0.2); padding-top:8px; font-size:10px; line-height:1.6;">
+              <div style="font-weight:800; color:#5eead4; margin-bottom:4px;">PERSONAL</div>
+              <div>Father: ${escHtml(r.father || '-')}</div>
+              <div>DOB: ${escHtml(r.dob || '-')}</div>
+              <div>Gender: ${escHtml(r.gender || '-')}</div>
+              <div>Marital: ${escHtml(r.marital || '-')}</div>
+              <div>Lang: ${escHtml(r.langs || '-')}</div>
+            </div>
+          </div>
+          <div style="flex:1; padding:18px 16px; display:flex; flex-direction:column;">
+            <h2 style="${secHeadStyle} margin-top:0;">Career Objective</h2>
+            <p style="font-size:10.5px; color:#334155;">${escHtml(r.objective || '')}</p>
+            <h2 style="${secHeadStyle}">Work Experience</h2>
+            ${expHtml}
+            <h2 style="${secHeadStyle}">Education / Qualification</h2>
+            ${eduHtml}
+            ${footerHtml}
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    const isBanner = t.layout === 'banner';
+    const isBoxed = t.layout === 'boxed';
+    box.style.fontFamily = fontFam;
+    box.style.border = isBoxed ? `3px double ${t.primary}` : 'none';
+
+    const hdrBlock = isBanner
+      ? `<div style="background:${t.headerBg}; color:${t.headerTxt}; padding:18px 20px;">
+           <h1 style="color:${t.headerTxt};">${name}</h1>
+           <div style="font-size:12px; font-weight:600; opacity:0.92; margin-bottom:6px;">${role}</div>
+           <div class="a4-meta" style="color:${t.headerTxt};">${r.phone ? '📞 '+escHtml(r.phone)+'  ' : ''}${r.email ? '| ✉️ '+escHtml(r.email)+'  ' : ''}${r.address ? '<br>📍 '+escHtml(r.address) : ''}</div>
+         </div>`
+      : `<div style="padding:18px 20px 10px; text-align:${isBoxed || t.layout === 'serif' ? 'center' : 'left'}; border-bottom:2px solid ${t.primary}; background:${t.layout === 'minimal' ? '#fff' : t.light};">
+           <h1 style="color:${t.headerTxt};">${name}</h1>
+           <div style="font-size:12px; font-weight:700; color:#475569; margin-bottom:4px;">${role}</div>
+           <div class="a4-meta" style="color:#334155;">${r.phone ? '📞 '+escHtml(r.phone)+'  ' : ''}${r.email ? '| ✉️ '+escHtml(r.email)+'  ' : ''}${r.address ? '<br>📍 '+escHtml(r.address) : ''}</div>
+         </div>`;
+
+    box.innerHTML = `
+      ${hdrBlock}
+      <div style="padding:14px 20px 18px; display:flex; flex-direction:column; flex:1;">
+        <h2 style="${secHeadStyle} margin-top:0;">Career Objective</h2>
+        <p style="font-size:11px; color:#334155;">${escHtml(r.objective || '')}</p>
+
+        <h2 style="${secHeadStyle}">Education / Qualification</h2>
+        ${eduHtml}
+
+        <h2 style="${secHeadStyle}">Work Experience</h2>
+        ${expHtml}
+
+        <h2 style="${secHeadStyle}">Key Skills</h2>
+        ${skillsHtml}
+
+        <h2 style="${secHeadStyle}">Personal Details</h2>
+        ${personalHtml}
+
+        ${footerHtml}
+      </div>
+    `;
+  }
+
+  function hexToRgb(hex) {
+    const clean = hex.replace('#', '');
+    return [parseInt(clean.substring(0,2),16), parseInt(clean.substring(2,4),16), parseInt(clean.substring(4,6),16)];
+  }
+
+  function buildResumePdfDoc() {
+    if (!window.jspdf || !window.jspdf.jsPDF) {
+      alert('PDF लाइब्रेरी लोड नहीं हुई। कृपया पहली बार इंटरनेट से ऐप खोलें या प्रिंट का उपयोग करें।');
+      return null;
+    }
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+    const r = db.resume;
+    const t = getActiveTpl();
+    const [pr, pg, pb] = hexToRgb(t.primary);
+    const [hr, hg, hb] = hexToRgb(t.headerBg);
+    const [htr, htg, htb] = hexToRgb(t.headerTxt);
+    const fontName = t.layout === 'serif' ? 'times' : 'helvetica';
+
+    const name = (r.name || 'YOUR FULL NAME').trim();
+    const role = (r.role || 'Candidate').trim();
+    const validEdu = (r.edu || []).filter(e => e.degree || e.board || e.year || e.score);
+    const validExp = (r.exp || []).filter(x => x.company || x.role || x.duration || x.desc);
+    const skillsArr = (r.skills || '').split(',').map(s => s.trim()).filter(Boolean);
+
+    if (t.layout === 'sidebar') {
+      // Sidebar A4 Layout (Left 68mm Navy, Right 142mm Content)
+      doc.setFillColor(hr, hg, hb);
+      doc.rect(0, 0, 68, 297, 'F');
+
+      doc.setFont(fontName, 'bold'); doc.setFontSize(17); doc.setTextColor(255,255,255);
+      const nameLines = doc.splitTextToSize(name.toUpperCase(), 56);
+      doc.text(nameLines, 6, 18);
+      let ly = 18 + nameLines.length * 7;
+
+      doc.setFont(fontName, 'normal'); doc.setFontSize(10); doc.setTextColor(203,213,225);
+      doc.text(doc.splitTextToSize(role, 56), 6, ly);
+      ly += 12;
+
+      const addSideSec = (title, items) => {
+        doc.setDrawColor(94, 234, 212); doc.line(6, ly, 62, ly); ly += 5;
+        doc.setFont(fontName, 'bold'); doc.setFontSize(10); doc.setTextColor(94, 234, 212);
+        doc.text(title, 6, ly); ly += 5;
+        doc.setFont(fontName, 'normal'); doc.setFontSize(9); doc.setTextColor(241, 245, 249);
+        items.forEach(it => {
+          const ls = doc.splitTextToSize(it, 56);
+          doc.text(ls, 6, ly);
+          ly += ls.length * 4.5 + 1.5;
+        });
+        ly += 4;
+      };
+
+      addSideSec('CONTACT', [
+        r.phone ? 'Phone: ' + r.phone : '',
+        r.email ? 'Email: ' + r.email : '',
+        r.address ? 'Address: ' + r.address : ''
+      ].filter(Boolean));
+
+      addSideSec('SKILLS', skillsArr.length ? skillsArr.map(s => '- ' + s) : ['- Hardworking']);
+
+      addSideSec('PERSONAL INFO', [
+        'Father: ' + (r.father || '-'),
+        'DOB: ' + (r.dob || '-'),
+        'Gender: ' + (r.gender || '-'),
+        'Marital: ' + (r.marital || '-'),
+        'Languages: ' + (r.langs || '-'),
+        'Nationality: ' + (r.nation || 'Indian')
+      ]);
+
+      // Right Content Column
+      let ry = 18;
+      const rx = 76; const rw = 124;
+      const addRightSec = (title) => {
+        doc.setFont(fontName, 'bold'); doc.setFontSize(11.5); doc.setTextColor(pr, pg, pb);
+        doc.text(title.toUpperCase(), rx, ry);
+        doc.setDrawColor(pr, pg, pb); doc.setLineWidth(0.5); doc.line(rx, ry + 1.5, rx + rw, ry + 1.5);
+        ry += 7;
+        doc.setFont(fontName, 'normal'); doc.setFontSize(10); doc.setTextColor(30, 41, 59);
+      };
+
+      addRightSec('Career Objective');
+      const objLines = doc.splitTextToSize(r.objective || '', rw);
+      doc.text(objLines, rx, ry); ry += objLines.length * 4.8 + 6;
+
+      addRightSec('Work Experience');
+      if (validExp.length) {
+        validExp.forEach(x => {
+          doc.setFont(fontName, 'bold');
+          doc.text(`${x.role || 'Employee'} - ${x.company || ''}`, rx, ry);
+          doc.setFont(fontName, 'normal'); doc.setFontSize(9);
+          doc.text(x.duration || '', rx + rw, ry, { align: 'right' });
+          ry += 4.8;
+          if (x.desc) {
+            const dl = doc.splitTextToSize(x.desc, rw);
+            doc.text(dl, rx, ry); ry += dl.length * 4.5 + 3;
+          } else ry += 2;
+          doc.setFontSize(10);
+        });
+      } else {
+        doc.text('Fresher - Ready to learn and contribute effectively.', rx, ry); ry += 8;
+      }
+
+      ry += 2;
+      addRightSec('Education / Qualification');
+      if (validEdu.length) {
+        validEdu.forEach(e => {
+          doc.setFont(fontName, 'bold');
+          doc.text(e.degree || '-', rx, ry);
+          doc.setFont(fontName, 'normal'); doc.setFontSize(9);
+          doc.text(e.year || '', rx + rw, ry, { align: 'right' });
+          ry += 4.8;
+          doc.text(`${e.board || ''}${e.score ? '  |  Score: ' + e.score : ''}`, rx, ry);
+          ry += 6.5; doc.setFontSize(10);
+        });
+      } else {
+        doc.text('-', rx, ry); ry += 6;
+      }
+
+      // Declaration at bottom
+      let dy = Math.max(ry + 8, 250);
+      if (dy > 268) dy = 268;
+      doc.setFont(fontName, 'bold'); doc.setFontSize(11); doc.setTextColor(pr, pg, pb);
+      doc.text('DECLARATION', rx, dy);
+      doc.setDrawColor(pr, pg, pb); doc.line(rx, dy + 1.5, rx + rw, dy + 1.5);
+      dy += 6;
+      doc.setFont(fontName, 'normal'); doc.setFontSize(9.5); doc.setTextColor(30, 41, 59);
+      const declLines = doc.splitTextToSize(r.declaration || '', rw);
+      doc.text(declLines, rx, dy); dy += declLines.length * 4.5 + 8;
+      doc.setFont(fontName, 'bold');
+      doc.text(`Place: ${r.place || '________'}`, rx, dy);
+      doc.text(`Date: ${r.date || todayKey}`, rx, dy + 5);
+      doc.text(`(${name})`, rx + rw, dy + 5, { align: 'right' });
+      return doc;
+    }
+
+    // Standard / Banner / Boxed / Minimal / Serif A4 Layout
+    let y = 16;
+    const mx = 15; const mw = 180;
+
+    if (t.layout === 'boxed') {
+      doc.setDrawColor(pr, pg, pb);
+      doc.setLineWidth(1);
+      doc.rect(8, 8, 194, 281);
+    }
+
+    if (t.layout === 'banner') {
+      doc.setFillColor(hr, hg, hb);
+      doc.rect(0, 0, 210, 38, 'F');
+      doc.setFont(fontName, 'bold'); doc.setFontSize(21); doc.setTextColor(htr, htg, htb);
+      doc.text(name.toUpperCase(), mx, 15);
+      doc.setFont(fontName, 'normal'); doc.setFontSize(11);
+      doc.text(role, mx, 22);
+      doc.setFontSize(9.5);
+      const contactLine = [r.phone ? 'Mob: '+r.phone : '', r.email ? 'Email: '+r.email : ''].filter(Boolean).join('   |   ');
+      doc.text(contactLine, mx, 29);
+      if (r.address) doc.text('Address: ' + r.address, mx, 34);
+      y = 47;
+    } else {
+      const center = (t.layout === 'boxed' || t.layout === 'serif');
+      const alignOpt = center ? { align: 'center' } : {};
+      const xPos = center ? 105 : mx;
+      doc.setFont(fontName, 'bold'); doc.setFontSize(21); doc.setTextColor(htr, htg, htb);
+      doc.text(name.toUpperCase(), xPos, y, alignOpt); y += 7;
+      doc.setFont(fontName, 'bold'); doc.setFontSize(11); doc.setTextColor(71, 85, 105);
+      doc.text(role, xPos, y, alignOpt); y += 6;
+      doc.setFont(fontName, 'normal'); doc.setFontSize(9.5); doc.setTextColor(51, 65, 85);
+      const c1 = [r.phone ? 'Mob: '+r.phone : '', r.email ? 'Email: '+r.email : ''].filter(Boolean).join('   |   ');
+      if (c1) { doc.text(c1, xPos, y, alignOpt); y += 5; }
+      if (r.address) {
+        const al = doc.splitTextToSize('Address: ' + r.address, mw);
+        doc.text(al, xPos, y, alignOpt); y += al.length * 4.5 + 2;
+      }
+      doc.setDrawColor(pr, pg, pb); doc.setLineWidth(0.8);
+      doc.line(mx, y, mx + mw, y);
+      y += 8;
+    }
+
+    const addSection = (title) => {
+      if (y > 265) { doc.addPage(); y = 18; }
+      doc.setFont(fontName, 'bold'); doc.setFontSize(11.5); doc.setTextColor(pr, pg, pb);
+      doc.text(title.toUpperCase(), mx, y);
+      doc.setDrawColor(pr, pg, pb); doc.setLineWidth(0.45);
+      doc.line(mx, y + 1.5, mx + mw, y + 1.5);
+      y += 7;
+      doc.setFont(fontName, 'normal'); doc.setFontSize(10); doc.setTextColor(15, 23, 42);
+    };
+
+    addSection('Career Objective');
+    const objL = doc.splitTextToSize(r.objective || '', mw);
+    doc.text(objL, mx, y); y += objL.length * 4.8 + 6;
+
+    addSection('Education / Qualification');
+    if (validEdu.length) {
+      doc.autoTable({
+        startY: y - 2,
+        margin: { left: mx, right: mx },
+        head: [['Qualification', 'Board / Institute', 'Year', 'Percentage / Grade']],
+        body: validEdu.map(e => [e.degree || '-', e.board || '-', e.year || '-', e.score || '-']),
+        headStyles: { fillColor: [pr, pg, pb], textColor: 255, fontSize: 9.5 },
+        bodyStyles: { fontSize: 9.5, textColor: [15, 23, 42] },
+        theme: 'grid'
+      });
+      y = doc.lastAutoTable.finalY + 8;
+    } else {
+      doc.text('-', mx, y); y += 8;
+    }
+
+    addSection('Work Experience');
+    if (validExp.length) {
+      validExp.forEach(x => {
+        if (y > 265) { doc.addPage(); y = 18; }
+        doc.setFont(fontName, 'bold');
+        doc.text(`${x.role || 'Employee'} — ${x.company || ''}`, mx, y);
+        doc.setFont(fontName, 'normal'); doc.setFontSize(9.5);
+        doc.text(x.duration || '', mx + mw, y, { align: 'right' });
+        y += 5;
+        if (x.desc) {
+          const dl = doc.splitTextToSize(x.desc, mw);
+          doc.text(dl, mx, y); y += dl.length * 4.6 + 3;
+        } else y += 2;
+        doc.setFontSize(10);
+      });
+      y += 3;
+    } else {
+      doc.text('Fresher — Eager to learn and contribute to organizational goals.', mx, y);
+      y += 9;
+    }
+
+    addSection('Key Skills');
+    const skL = doc.splitTextToSize(skillsArr.length ? skillsArr.join('  •  ') : 'Hardworking, Punctual, Team Work', mw);
+    doc.text(skL, mx, y); y += skL.length * 5 + 6;
+
+    addSection('Personal Details');
+    const pRows = [
+      ['Father\'s Name', r.father || '-', 'Date of Birth', r.dob || '-'],
+      ['Gender', r.gender || '-', 'Marital Status', r.marital || '-'],
+      ['Languages Known', r.langs || '-', 'Nationality', r.nation || 'Indian']
+    ];
+    doc.autoTable({
+      startY: y - 2,
+      margin: { left: mx, right: mx },
+      body: pRows,
+      styles: { fontSize: 9.5, cellPadding: 2.2, textColor: [15, 23, 42] },
+      columnStyles: { 0: { fontStyle: 'bold', cellWidth: 36 }, 2: { fontStyle: 'bold', cellWidth: 34 } },
+      theme: 'plain'
+    });
+    y = doc.lastAutoTable.finalY + 8;
+
+    // Declaration neatly placed toward the bottom of A4
+    y = Math.max(y, 245);
+    if (y > 265) { doc.addPage(); y = 20; }
+    addSection('Declaration');
+    const declL = doc.splitTextToSize(r.declaration || '', mw);
+    doc.text(declL, mx, y); y += declL.length * 4.8 + 10;
+    doc.setFont(fontName, 'bold');
+    doc.text(`Place: ${r.place || '____________'}`, mx, y);
+    doc.text(`Date: ${r.date || todayKey}`, mx, y + 5.5);
+    doc.text(`(${name})`, mx + mw, y + 5.5, { align: 'right' });
+
+    return doc;
+  }
+
+  function runWithAd(actionTitle, callback) {
+    // Native Android WebView AdMob hook (if integrated in APK)
+    if (window.Android && typeof window.Android.showInterstitial === 'function') {
+      try { window.Android.showInterstitial(); } catch (e) {}
+    }
+    pendingUrl = '';
+    pendingAdCallback = callback;
+    document.getElementById('adTitleTxt').innerText = actionTitle || 'विज्ञापन प्रीव्यू';
+    document.getElementById('adModal').classList.remove('hidden');
+    if (adTimerInterval) clearInterval(adTimerInterval);
+    let sec = 5;
+    const btn = document.getElementById('adCloseBtn');
+    const txt = document.getElementById('adTimerTxt');
+    btn.disabled = true; btn.innerText = `रुकें (${sec}s)...`;
+    txt.innerText = `कृपया ${sec} सेकंड रुकें...`;
+    adTimerInterval = setInterval(() => {
+      sec--;
+      if (sec <= 0) {
+        clearInterval(adTimerInterval);
+        btn.disabled = false; btn.innerText = 'आगे बढ़ें (Continue)';
+        txt.innerText = 'तैयार है! अब नीचे क्लिक करें।';
+      } else {
+        btn.innerText = `रुकें (${sec}s)...`;
+        txt.innerText = `कृपया ${sec} सेकंड रुकें...`;
+      }
+    }, 1000);
+  }
+
+  function downloadResumeWithAd() {
+    if (!db.resume.name || !db.resume.name.trim()) {
+      alert('कृपया पहले फॉर्म में अपना नाम भरें।');
+      switchResumeView('form', document.getElementById('resTabFormBtn'));
+      return;
+    }
+    runWithAd('रिज्यूमे PDF तैयार हो रही है...', () => {
+      const doc = buildResumePdfDoc();
+      if (!doc) return;
+      const safeName = (db.resume.name || 'My_Resume').trim().replace(/[^a-zA-Z0-9_-]/g, '_');
+      doc.save(`Resume_${safeName}.pdf`);
+    });
+  }
+
+  function shareResumeWhatsAppWithAd() {
+    if (!db.resume.name || !db.resume.name.trim()) {
+      alert('कृपया पहले फॉर्म में अपना नाम भरें।');
+      switchResumeView('form', document.getElementById('resTabFormBtn'));
+      return;
+    }
+    runWithAd('WhatsApp के लिए PDF तैयार हो रही है...', async () => {
+      const doc = buildResumePdfDoc();
+      if (!doc) return;
+      const safeName = (db.resume.name || 'My_Resume').trim().replace(/[^a-zA-Z0-9_-]/g, '_');
+      const fileName = `Resume_${safeName}.pdf`;
+      const pdfBlob = doc.output('blob');
+      const pdfFile = new File([pdfBlob], fileName, { type: 'application/pdf' });
+
+      if (navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
+        try {
+          await navigator.share({
+            files: [pdfFile],
+            title: `${db.resume.name} - Resume`,
+            text: `नमस्ते, यह मेरा रिज्यूमे (${fileName}) है।`
+          });
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+      // Fallback: Download PDF + open WhatsApp
+      doc.save(fileName);
+      const msg = encodeURIComponent(`नमस्ते, यह मेरा रिज्यूमे (${db.resume.name}) है। मैंने PDF डाउनलोड कर ली है, अभी अटैच कर रहा हूँ।`);
+      window.open(`https://wa.me/?text=${msg}`, '_blank');
+    });
+  }
+  /* ==================== END RESUME BUILDER ==================== */
 
   function renderAll() {
     const ym = document.getElementById('activeMonth').value || curMonth;
@@ -943,6 +1770,7 @@
     document.getElementById('nHome').innerText = en ? 'Sheet' : 'शीट';
     document.getElementById('nCal').innerText = en ? 'Calendar' : 'कैलेंडर';
     document.getElementById('nExp').innerText = en ? 'Expense' : 'खर्च';
+    document.getElementById('nResume').innerText = en ? 'Resume' : 'रिज्यूमे';
     document.getElementById('nTools').innerText = en ? 'Tools' : 'टूल्स';
     document.getElementById('nSet').innerText = en ? 'Settings' : 'सेटिंग्स';
 
@@ -1095,6 +1923,7 @@
     document.getElementById('appComp').value = s.company || '';
     genLetter();
     renderMobCal();
+    populateResumeForm();
   }
 
   function quickMark(st, addOt) {
@@ -1213,17 +2042,20 @@
   }
 
   function openWithAd(url) {
+    pendingAdCallback = null;
     pendingUrl = url;
+    document.getElementById('adTitleTxt').innerText = 'विज्ञापन प्रीव्यू';
     document.getElementById('adModal').classList.remove('hidden');
+    if (adTimerInterval) clearInterval(adTimerInterval);
     let sec = 5;
     const btn = document.getElementById('adCloseBtn');
     const txt = document.getElementById('adTimerTxt');
     btn.disabled = true; btn.innerText = `रुकें (${sec}s)...`;
     txt.innerText = `कृपया ${sec} सेकंड रुकें, लिंक खुल रहा है...`;
-    const timer = setInterval(() => {
+    adTimerInterval = setInterval(() => {
       sec--;
       if (sec <= 0) {
-        clearInterval(timer);
+        clearInterval(adTimerInterval);
         btn.disabled = false; btn.innerText = 'आगे बढ़ें (Open Link)';
         txt.innerText = 'तैयार है! अब नीचे क्लिक करें।';
       } else {
@@ -1234,7 +2066,13 @@
   }
   function finishAdRedirect() {
     document.getElementById('adModal').classList.add('hidden');
-    if (pendingUrl) window.open(pendingUrl, '_blank');
+    if (pendingAdCallback) {
+      const fn = pendingAdCallback;
+      pendingAdCallback = null;
+      fn();
+    } else if (pendingUrl) {
+      window.open(pendingUrl, '_blank');
+    }
   }
 
   function toggleVaultUI() {
@@ -1481,6 +2319,7 @@
     btn.classList.add('active');
     // Show month/Excel/PDF bar ONLY on Sheet (home) and Calendar (cal) tabs
     document.getElementById('monthBar').style.display = (id === 'home' || id === 'cal') ? 'flex' : 'none';
+    if (id === 'resume') renderResumePreview();
     window.scrollTo(0, 0);
   }
   function showSub(id, btn) {
